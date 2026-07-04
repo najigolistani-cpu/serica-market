@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>sericamarket | جزئیات محصول</title><link rel="stylesheet" href="style.css"><style id="serica-image-zoom-final">
+
+/* ===== sericamarket FINAL Image Display + Hover Zoom Fix ===== */
+.product-media,
+.product-media-ultra,
+.product-card .product-media,
+.product-card-ultra .product-media-ultra,
+.seller-product-image,
+.seller-product-card .seller-product-image,
+.seller-real-product,
+.product-card,
+.product-card-ultra {
+  overflow: hidden !important;
+}
+
+.product-card img,
+.product-card-ultra img,
+.product-media img,
+.product-media-ultra img,
+.seller-product-card img,
+.seller-real-product img,
+.product-image,
+.product-thumb,
+.product-img,
+.card-product-image {
+  width: 100% !important;
+  height: 180px !important;
+  max-height: 180px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #fff !important;
+  padding: 8px !important;
+  display: block !important;
+  transform: scale(1) !important;
+  transition: transform .35s ease, filter .35s ease, box-shadow .35s ease !important;
+  will-change: transform !important;
+}
+
+.product-card:hover img,
+.product-card-ultra:hover img,
+.product-media:hover img,
+.product-media-ultra:hover img,
+.seller-product-card:hover img,
+.seller-real-product:hover img {
+  transform: scale(1.16) !important;
+  filter: saturate(1.06) contrast(1.03) !important;
+}
+
+.product-card:hover,
+.product-card-ultra:hover,
+.seller-product-card:hover,
+.seller-real-product:hover {
+  box-shadow: 0 18px 42px rgba(15, 23, 42, .11) !important;
+}
+
+.product-detail-image img,
+.detail-product-image img,
+.product-details-image img,
+.product-gallery-main img,
+.main-product-image img {
+  width: 100% !important;
+  max-height: 480px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #fff !important;
+  padding: 10px !important;
+  transition: transform .35s ease !important;
+}
+
+.product-detail-image:hover img,
+.detail-product-image:hover img,
+.product-details-image:hover img,
+.product-gallery-main:hover img,
+.main-product-image:hover img {
+  transform: scale(1.08) !important;
+}
+
+@media (max-width: 768px) {
+  .product-card img,
+  .product-card-ultra img,
+  .product-media img,
+  .product-media-ultra img,
+  .seller-product-card img,
+  .seller-real-product img,
+  .product-image,
+  .product-thumb,
+  .product-img,
+  .card-product-image {
+    height: 145px !important;
+    max-height: 145px !important;
+    object-fit: contain !important;
+    padding: 6px !important;
+    transform: none !important;
+  }
+
+  .product-card:hover img,
+  .product-card-ultra:hover img,
+  .product-media:hover img,
+  .product-media-ultra:hover img,
+  .seller-product-card:hover img,
+  .seller-real-product:hover img {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .product-card img,
+  .product-card-ultra img,
+  .product-media img,
+  .product-media-ultra img,
+  .seller-product-card img,
+  .seller-real-product img,
+  .product-image,
+  .product-thumb,
+  .product-img,
+  .card-product-image {
+    height: 132px !important;
+    max-height: 132px !important;
+  }
+}
+
+</style>
+<style id="serica-dk-gallery-final-css">
+
+/* =========================================================
+   sericamarket Digikala Style Gallery FINAL
+   CSS error safe patch + full image + hover zoom + thumbnails
+========================================================= */
+.seller-store-inline,
+.seller-store-ultra,
+.product-card .seller-store-inline,
+.product-card .seller-store-ultra {
+  display: grid !important;
+  grid-template-columns: 34px 1fr auto !important;
+  grid-template-areas: "logo name badge" !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 34px !important;
+  margin: 2px 0 1px !important;
+  overflow: visible !important;
+}
+.product-card img,
+.product-card-ultra img,
+.product-media img,
+.product-media-ultra img,
+.seller-product-card img,
+.seller-real-product img,
+.product-image,
+.product-thumb,
+.product-img,
+.card-product-image {
+  width: 100% !important;
+  height: 180px !important;
+  max-height: 180px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #fff !important;
+  padding: 8px !important;
+  display: block !important;
+  transform: scale(1) !important;
+  transition: transform .35s ease, filter .35s ease !important;
+}
+.product-card:hover img,
+.product-card-ultra:hover img,
+.product-media:hover img,
+.product-media-ultra:hover img,
+.seller-product-card:hover img,
+.seller-real-product:hover img {
+  transform: scale(1.14) !important;
+  filter: saturate(1.06) contrast(1.03) !important;
+}
+.serica-dk-gallery {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 7px 9px 2px !important;
+  overflow-x: auto !important;
+  scrollbar-width: thin !important;
+  direction: rtl !important;
+}
+.serica-dk-gallery img {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+  object-fit: cover !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  border: 1px solid #e5e7eb !important;
+  background: #fff !important;
+  transform: none !important;
+  opacity: .72 !important;
+  transition: border-color .2s ease, box-shadow .2s ease, opacity .2s ease !important;
+}
+.serica-dk-gallery img:hover,
+.serica-dk-gallery img.active {
+  opacity: 1 !important;
+  border-color: #ff6b00 !important;
+  box-shadow: 0 0 0 3px rgba(255,107,0,.14) !important;
+}
+.serica-dk-detail-gallery {
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  margin-top: 14px !important;
+  direction: rtl !important;
+}
+.serica-dk-detail-gallery img {
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  object-fit: cover !important;
+  border-radius: 15px !important;
+  border: 1px solid #e5e7eb !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  background: #fff !important;
+  transform: none !important;
+}
+.serica-dk-detail-gallery img:hover,
+.serica-dk-detail-gallery img.active {
+  border-color: #ff6b00 !important;
+  box-shadow: 0 0 0 4px rgba(255,107,0,.14) !important;
+}
+.product-detail-image img,
+.detail-product-image img,
+.product-details-image img,
+.product-gallery-main img,
+.main-product-image img {
+  object-fit: contain !important;
+  background: #fff !important;
+}
+@media (max-width: 768px) {
+  .product-card img,
+  .product-card-ultra img,
+  .product-media img,
+  .product-media-ultra img,
+  .seller-product-card img,
+  .seller-real-product img,
+  .product-image,
+  .product-thumb,
+  .product-img,
+  .card-product-image {
+    height: 145px !important;
+    max-height: 145px !important;
+    object-fit: contain !important;
+    transform: none !important;
+    padding: 6px !important;
+  }
+  .product-card:hover img,
+  .product-card-ultra:hover img,
+  .product-media:hover img,
+  .product-media-ultra:hover img,
+  .seller-product-card:hover img,
+  .seller-real-product:hover img { transform: none !important; }
+  .serica-dk-gallery img { width: 32px !important; height: 32px !important; min-width: 32px !important; }
+}
+@media (max-width: 420px) {
+  .product-card img,
+  .product-card-ultra img,
+  .product-media img,
+  .product-media-ultra img,
+  .seller-product-card img,
+  .seller-real-product img,
+  .product-image,
+  .product-thumb,
+  .product-img,
+  .card-product-image { height: 132px !important; max-height: 132px !important; }
+}
+
+</style>
+</head><body><header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><img class="logo" src="https://i.postimg.cc/4NNrPWQR/serica_s_logo.jpg" alt="sericamarket"><div><h1>sericamarket</h1><p>بازار دیجیتال جاده ابریشم</p></div></a><nav class="nav"><a href="index.html">خانه</a><a href="cart.html">سبد خرید</a><a href="track-order.html">پیگیری سفارش</a></nav></div></header><main class="container section-block"><div id="productDetails" class="product-details-card loading-card">در حال بارگذاری محصول...</div><section class="section-block"><div class="section-head"><div><span class="section-kicker">Related</span><h2>محصولات مرتبط</h2></div></div><div id="relatedProductsGrid" class="product-grid"></div></section>
+<section id="productReviewsPanel" class="container section-block"></section>
+</main><footer class="site-footer"><div class="container footer-inner"><div><strong>sericamarket</strong><p>خرید آسان، فروش مطمئن</p></div></div></footer><script src="app.js"></script><script>document.addEventListener("DOMContentLoaded", loadProductDetailsPage);</script><script id="serica-dk-gallery-final-js">
+
+/* =========================================================
+   sericamarket Digikala Style Gallery FINAL JS
+========================================================= */
+(function(){
+  function parseImages(gallery, main){
+    var out=[]; if(main) out.push(String(main).trim());
+    if(gallery){ String(gallery).split(/[,|;]/).map(function(x){return x.trim();}).filter(Boolean).forEach(function(url){ if(out.indexOf(url)===-1) out.push(url); }); }
+    return out.filter(Boolean);
+  }
+  function productArrays(){ return [window.products,window.allProducts,window.sericaProducts,window.PRODUCTS,window.productList,window.filteredProducts].filter(Array.isArray); }
+  function productFromCard(card){
+    var id=card.getAttribute('data-product-id')||card.dataset.productId||card.getAttribute('data-id')||'';
+    var srcs=productArrays();
+    if(id){ for(var i=0;i<srcs.length;i++){ var f=srcs[i].find(function(p){return String(p.productId||p.id||'')===String(id);}); if(f) return f; } }
+    return {};
+  }
+  function enhanceCard(card){
+    if(card.dataset.dkGalleryReady==='1') return;
+    var img=card.querySelector('.product-media img,.product-media-ultra img,.seller-product-image img,img'); if(!img) return;
+    var product=productFromCard(card);
+    var main=img.getAttribute('src')||product.imageUrl||'';
+    var gallery=product.galleryImages||product.gallery||card.getAttribute('data-gallery-images')||card.getAttribute('data-gallery')||'';
+    var images=parseImages(gallery,main); if(images.length<2) return;
+    card.dataset.dkGalleryReady='1';
+    var thumbs=document.createElement('div'); thumbs.className='serica-dk-gallery';
+    images.slice(0,7).forEach(function(url,index){
+      var t=document.createElement('img'); t.src=url; t.alt='تصویر محصول'; if(index===0) t.classList.add('active');
+      function set(){ img.src=url; thumbs.querySelectorAll('img').forEach(function(x){x.classList.remove('active');}); t.classList.add('active'); }
+      t.addEventListener('mouseenter',set); t.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set();}); thumbs.appendChild(t);
+    });
+    var media=card.querySelector('.product-media,.product-media-ultra,.seller-product-image')||img.parentElement||card;
+    if(media.parentElement) media.parentElement.insertBefore(thumbs,media.nextSibling); else card.appendChild(thumbs);
+  }
+  function enhanceDetail(){
+    if(document.querySelector('.serica-dk-detail-gallery')) return;
+    var mainImg=document.querySelector('.product-detail-image img,.detail-product-image img,.product-details-image img,.product-gallery-main img,.main-product-image img'); if(!mainImg) return;
+    var product=window.currentProduct||window.productDetail||window.selectedProduct||{};
+    var images=parseImages(product.galleryImages||product.gallery||document.body.getAttribute('data-gallery-images')||'',mainImg.getAttribute('src'));
+    if(images.length<2) return;
+    var box=document.createElement('div'); box.className='serica-dk-detail-gallery';
+    images.forEach(function(url,index){ var t=document.createElement('img'); t.src=url; if(index===0)t.classList.add('active'); function set(){mainImg.src=url; box.querySelectorAll('img').forEach(function(x){x.classList.remove('active');}); t.classList.add('active');} t.addEventListener('mouseenter',set); t.addEventListener('click',function(e){e.preventDefault();set();}); box.appendChild(t); });
+    var parent=mainImg.closest('.product-detail-image,.detail-product-image,.product-details-image,.product-gallery-main,.main-product-image')||mainImg.parentElement; parent.appendChild(box);
+  }
+  function run(){ document.querySelectorAll('.product-card,.product-card-ultra,.seller-product-card,.seller-real-product').forEach(enhanceCard); enhanceDetail(); }
+  document.addEventListener('DOMContentLoaded',function(){ setTimeout(run,250); setTimeout(run,900); setTimeout(run,1800); var mo=new MutationObserver(function(){setTimeout(run,120);}); mo.observe(document.body,{childList:true,subtree:true}); });
+})();
+
+</script>
+</body></html>

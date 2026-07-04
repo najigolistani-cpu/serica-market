@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>sericamarket | Admin Final PRO Fixed</title>
+  <link rel="stylesheet" href="style.css">
+
+<style id="admin-inline-fixed-style">
+:root{--sm-orange:#ff6b00;--sm-orange2:#ff8a2a;--sm-dark:#111827;--sm-muted:#667085;--sm-bg:#f6f7fb;--sm-card:#fff;--sm-line:#edf0f5;--sm-soft:#fff7ed;--sm-green:#16a34a;--sm-red:#dc2626;--sm-blue:#2563eb}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body.admin-channel-body,body.admin-final-body{background:var(--sm-bg)!important;color:#111827!important;font-family:Tahoma,Arial,sans-serif!important;overflow-x:hidden!important}
+.admin-channel-shell{min-height:100vh!important;display:grid!important;grid-template-columns:292px minmax(0,1fr)!important}
+.admin-channel-sidebar{position:sticky!important;top:0!important;height:100vh!important;overflow:auto!important;background:linear-gradient(180deg,#111827,#181818 62%,#261407)!important;color:#fff!important;padding:18px!important;box-shadow:-10px 0 40px rgba(15,23,42,.14)!important;z-index:20!important}
+.admin-channel-brand{display:flex!important;align-items:center!important;gap:12px!important;padding:10px 8px 20px!important;border-bottom:1px solid rgba(255,255,255,.12)!important;margin-bottom:16px!important}
+.admin-channel-brand img{width:54px!important;height:54px!important;border-radius:18px!important;object-fit:cover!important;background:#fff!important}
+.admin-channel-brand strong{display:block!important;font-size:28px!important;letter-spacing:.2px!important;color:#fff!important}
+.admin-channel-brand span{display:block!important;color:#cbd5e1!important;font-size:12px!important;margin-top:4px!important}
+.admin-channel-menu{display:grid!important;gap:9px!important}
+.admin-channel-menu button,.admin-channel-menu a{width:100%!important;border:1px solid rgba(255,255,255,.10)!important;background:rgba(255,255,255,.06)!important;color:#fff!important;text-align:right!important;padding:13px 14px!important;border-radius:16px!important;font-weight:900!important;cursor:pointer!important;text-decoration:none!important;font-family:inherit!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;transition:.18s!important;font-size:14px!important}
+.admin-channel-menu button:hover,.admin-channel-menu button.active,.admin-channel-menu a:hover{background:linear-gradient(135deg,var(--sm-orange),var(--sm-orange2))!important;border-color:transparent!important;transform:translateX(-2px)!important}
+.menu-ico{width:28px!important;height:28px!important;border-radius:10px!important;background:rgba(255,255,255,.12)!important;display:grid!important;place-items:center!important;flex:0 0 28px!important;font-style:normal!important}
+.admin-channel-sidebar-note{margin-top:16px!important;border:1px solid rgba(255,107,0,.35)!important;background:rgba(255,107,0,.10)!important;border-radius:18px!important;padding:14px!important;line-height:1.9!important;color:#f8fafc!important;font-size:13px!important}
+.admin-channel-main{min-width:0!important;padding:22px 24px 46px!important}
+.admin-channel-topbar{position:sticky!important;top:0!important;z-index:15!important;background:rgba(246,247,251,.92)!important;backdrop-filter:blur(14px)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:10px 0 18px!important;margin-bottom:4px!important}
+.admin-channel-title h1{margin:0!important;font-size:30px!important;color:#111827!important}
+.admin-channel-title p{margin:7px 0 0!important;color:var(--sm-muted)!important;line-height:1.8!important}
+.admin-channel-actions{display:flex!important;gap:10px!important;flex-wrap:wrap!important}
+.admin-channel-btn{border:0!important;border-radius:16px!important;padding:12px 16px!important;font-weight:900!important;cursor:pointer!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font-family:inherit!important;font-size:14px!important}
+.admin-channel-btn.primary{background:linear-gradient(135deg,var(--sm-orange),var(--sm-orange2))!important;color:#fff!important;box-shadow:0 12px 26px rgba(255,107,0,.20)!important}
+.admin-channel-btn.ghost{background:#fff!important;color:#111827!important;border:1px solid var(--sm-line)!important}
+.admin-channel-btn.danger{background:#111827!important;color:#fff!important}
+.admin-channel-view{display:none!important;animation:fadeUp .22s ease!important}
+.admin-channel-view.active{display:block!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.admin-hero-grid{display:grid!important;grid-template-columns:1.15fr .85fr!important;gap:18px!important;margin-bottom:18px!important}
+.admin-welcome-card{border:1px solid #fed7aa!important;border-radius:30px!important;padding:26px!important;background:radial-gradient(circle at 10% 30%,rgba(255,107,0,.18),transparent 28%),linear-gradient(135deg,#fff,#fff7ed 60%,#f8fafc)!important;box-shadow:0 16px 45px rgba(15,23,42,.065)!important}
+.admin-welcome-card .eyebrow{color:var(--sm-orange)!important;font-weight:900!important;margin:0 0 8px!important}
+.admin-welcome-card h2{font-size:34px!important;line-height:1.45!important;margin:0 0 10px!important;color:#111827!important}
+.admin-welcome-card p{color:var(--sm-muted)!important;line-height:2!important;margin:0!important}
+.admin-focus-card{background:#111827!important;color:#fff!important;border-radius:30px!important;padding:24px!important;box-shadow:0 18px 45px rgba(17,24,39,.16)!important}
+.admin-focus-card h3{margin:0 0 12px!important;font-size:22px!important;color:#fff!important}
+.admin-focus-card p{color:#d1d5db!important;line-height:2!important}
+.admin-mini-steps{display:grid!important;gap:10px!important;margin-top:16px!important}
+.admin-mini-steps button{border:1px solid rgba(255,255,255,.12)!important;background:rgba(255,255,255,.08)!important;color:#fff!important;border-radius:16px!important;padding:12px!important;font-weight:900!important;cursor:pointer!important;text-align:right!important;font-family:inherit!important}
+.admin-kpi-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;margin:18px 0!important}
+.admin-kpi{background:#fff!important;border:1px solid var(--sm-line)!important;border-radius:24px!important;padding:18px!important;box-shadow:0 12px 28px rgba(15,23,42,.055)!important;position:relative!important;overflow:hidden!important}
+.admin-kpi:before{content:"";position:absolute;right:0;top:0;width:5px;height:100%;background:linear-gradient(var(--sm-orange),var(--sm-orange2))}
+.admin-kpi span{color:var(--sm-muted)!important;font-weight:800!important;font-size:13px!important}
+.admin-kpi strong{display:block!important;margin-top:10px!important;font-size:27px!important;color:#111827!important}
+.admin-card{background:#fff!important;border:1px solid var(--sm-line)!important;border-radius:26px!important;padding:20px!important;box-shadow:0 12px 32px rgba(15,23,42,.055)!important;margin-bottom:18px!important}
+.admin-card-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;margin-bottom:14px!important}
+.admin-card-head h2,.admin-card-head h3{margin:0!important;font-size:22px!important;color:#111827!important}
+.admin-card-head p{margin:5px 0 0!important;color:var(--sm-muted)!important;line-height:1.8!important}
+.admin-toolbar{display:grid!important;grid-template-columns:1.2fr repeat(3,minmax(130px,.35fr))!important;gap:12px!important;align-items:end!important;margin-bottom:14px!important}
+.admin-toolbar-wide{grid-template-columns:1.4fr repeat(3,minmax(130px,.32fr))!important}
+.admin-toolbar label{display:grid!important;gap:7px!important;color:#475467!important;font-weight:800!important;font-size:13px!important}
+.admin-toolbar input,.admin-toolbar select,.admin-input{width:100%!important;border:1px solid #d8dee8!important;border-radius:15px!important;padding:12px 13px!important;background:#fff!important;font-family:inherit!important}
+.admin-scroll-box{max-height:560px!important;overflow:auto!important;border:1px solid var(--sm-line)!important;border-radius:20px!important;background:#fff!important}
+.admin-table{width:100%!important;border-collapse:separate!important;border-spacing:0!important;min-width:880px!important}
+.admin-table th{position:sticky!important;top:0!important;background:#fff7ed!important;color:#9a3412!important;z-index:2!important;text-align:right!important}
+.admin-table th,.admin-table td{padding:13px 14px!important;border-bottom:1px solid var(--sm-line)!important;vertical-align:middle!important;font-size:13px!important}
+.admin-table tr:hover td{background:#fffaf5!important}
+.admin-chip{display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:999px!important;padding:6px 10px!important;background:#f5f7fb!important;color:#344054!important;font-weight:800!important;font-size:12px!important}
+.admin-chip.orange{background:#fff3eb!important;color:#c2410c!important}.admin-chip.green{background:#ecfdf5!important;color:#047857!important}.admin-chip.red{background:#fff1f2!important;color:#be123c!important}
+.admin-row-actions{display:flex!important;gap:7px!important;flex-wrap:wrap!important;min-width:420px!important}
+.admin-sm-btn{border:0!important;border-radius:12px!important;padding:9px 11px!important;cursor:pointer!important;font-weight:900!important;font-family:inherit!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important}
+.admin-sm-btn.primary{background:var(--sm-orange)!important;color:#fff!important}.admin-sm-btn.soft{background:#fff7ed!important;color:#c2410c!important;border:1px solid #fed7aa!important}.admin-sm-btn.dark{background:#111827!important;color:#fff!important}.admin-sm-btn.gray{background:#f2f4f7!important;color:#344054!important}.admin-sm-btn.red{background:#fff1f2!important;color:#be123c!important}
+.campaign-layout{display:grid!important;grid-template-columns:.9fr 1.1fr!important;gap:18px!important}
+.campaign-preview{border-radius:26px!important;background:linear-gradient(135deg,#111827,#2b1607,#ff6b00)!important;color:#fff!important;padding:22px!important;min-height:340px!important;display:grid!important;align-content:center!important;box-shadow:0 18px 42px rgba(17,24,39,.15)!important}
+.campaign-preview h2{font-size:30px!important;margin:10px 0!important;color:#fff!important}.campaign-preview p{line-height:2!important;color:#f8fafc!important}.campaign-preview img{width:100%!important;height:190px!important;object-fit:cover!important;border-radius:22px!important;margin-top:12px!important}
+.campaign-pick-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+.campaign-pick-card{border:1px solid var(--sm-line)!important;border-radius:18px!important;padding:13px!important;background:#fff!important;display:grid!important;gap:10px!important}
+.campaign-pick-card img{width:100%!important;height:110px!important;object-fit:cover!important;border-radius:14px!important;background:#f2f4f7!important}
+.admin-empty{border:1px dashed #d8dee8!important;background:#fbfcff!important;color:var(--sm-muted)!important;border-radius:18px!important;padding:24px!important;text-align:center!important;line-height:2!important}
+.mobile-menu-toggle{display:none!important}
+.admin-final-grid{display:grid!important;grid-template-columns:1.2fr .8fr!important;gap:18px!important}
+.admin-final-shortcuts{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+.admin-final-shortcuts button{border:1px solid #fed7aa!important;background:#fff7ed!important;color:#c2410c!important;border-radius:16px!important;padding:14px!important;font-weight:900!important;cursor:pointer!important;font-family:inherit!important}
+.admin-final-shortcuts button:hover{background:#ff6b00!important;color:#fff!important}
+.admin-log-card{text-align:right!important}.admin-log-card small{display:block!important;margin-top:8px!important;color:#667085!important}
+@media(max-width:1100px){
+  .admin-channel-shell{grid-template-columns:1fr!important}.admin-channel-sidebar{position:fixed!important;right:-310px!important;transition:.22s!important;width:292px!important}.admin-channel-sidebar.open{right:0!important}
+  .mobile-menu-toggle{display:inline-flex!important}.admin-hero-grid,.campaign-layout,.admin-final-grid{grid-template-columns:1fr!important}.admin-kpi-grid{grid-template-columns:repeat(2,1fr)!important}.admin-toolbar,.admin-toolbar-wide{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:680px){
+  .admin-channel-main{padding:14px 12px 34px!important}.admin-channel-title h1{font-size:24px!important}.admin-welcome-card h2{font-size:25px!important}
+  .admin-kpi-grid,.admin-toolbar,.admin-toolbar-wide,.campaign-pick-grid,.admin-final-shortcuts{grid-template-columns:1fr!important}.admin-card{padding:16px!important;border-radius:22px!important}
+  .admin-channel-topbar{align-items:flex-start!important;flex-direction:column!important}.admin-channel-actions{width:100%!important}.admin-channel-btn{flex:1 1 auto!important}.admin-row-actions{min-width:0!important}
+}
+</style>
+
+</head>
+<body class="admin-channel-body admin-final-body">
+  <div class="admin-channel-shell">
+    <aside class="admin-channel-sidebar" id="adminChannelSidebar">
+      <div class="admin-channel-brand">
+        <img src="https://i.postimg.cc/4NNrPWQR/serica_s_logo.jpg" alt="sericamarket">
+        <div><strong>sericamarket</strong><span>Admin Final PRO Fixed</span></div>
+      </div>
+
+      <nav class="admin-channel-menu">
+        <button class="active" data-admin-view="overview"><span>نمای کلی</span><i class="menu-ico">🏠</i></button>
+        <button data-admin-view="campaigns"><span>صفحه اصلی و ویژه‌ها</span><i class="menu-ico">⭐</i></button>
+        <button data-admin-view="products"><span>مدیریت محصولات</span><i class="menu-ico">📦</i></button>
+        <button data-admin-view="sellers"><span>فروشنده‌ها</span><i class="menu-ico">🏪</i></button>
+        <button data-admin-view="orders"><span>سفارش‌ها</span><i class="menu-ico">🧾</i></button>
+        <button data-admin-view="finance"><span>مالی و کمیسیون</span><i class="menu-ico">💰</i></button>
+        <button data-admin-view="reviews"><span>نظرها و امتیازها</span><i class="menu-ico">⭐</i></button>
+        <button data-admin-view="logs"><span>فعالیت‌ها و خطاها</span><i class="menu-ico">🧩</i></button>
+        <button data-admin-view="settings"><span>تنظیمات</span><i class="menu-ico">⚙️</i></button>
+        <a href="index.html"><span>مشاهده سایت</span><i class="menu-ico">↗</i></a>
+      </nav>
+
+      <div class="admin-channel-sidebar-note">
+        <b>Admin Final PRO Fixed</b><br>
+        هر بخش جدا، خلوت و قابل مدیریت است. این نسخه برای تست نهایی ادمین آماده شده است.
+      </div>
+    </aside>
+
+    <main class="admin-channel-main" id="adminRoot">
+      <header class="admin-channel-topbar">
+        <button class="admin-channel-btn ghost mobile-menu-toggle" id="adminMobileMenuBtn">☰ منو</button>
+        <div class="admin-channel-title">
+          <h1 id="adminViewTitle">نمای کلی مدیریت</h1>
+          <p id="adminViewSubtitle">کنترل کامل محصولات، فروشنده‌ها، سفارش‌ها، ویژه‌ها، مالی و گزارش‌ها.</p>
+        </div>
+        <div class="admin-channel-actions">
+          <a class="admin-channel-btn ghost" href="index.html">مشاهده سایت</a>
+          <button class="admin-channel-btn primary" onclick="adminFinalRefresh()">تازه‌سازی</button>
+          <button class="admin-channel-btn danger" onclick="adminFinalLogout()">خروج</button>
+        </div>
+      </header>
+
+      <section class="admin-channel-view active" id="view-overview">
+        <div class="admin-hero-grid">
+          <div class="admin-welcome-card">
+            <p class="eyebrow">sericamarket Admin Center</p>
+            <h2>پرونده ادمین؛ نسخه نهایی و حرفه‌ای</h2>
+            <p>این پنل برای مدیریت واقعی مارکت‌پلیس آماده شده: محصولات، فروشنده‌ها، سفارش‌ها، مالی، ویژه‌ها و فعالیت‌ها در بخش‌های جداگانه و خلوت.</p>
+          </div>
+          <div class="admin-focus-card">
+            <h3>چک‌لیست تست نهایی</h3>
+            <div class="admin-mini-steps">
+              <button data-admin-jump="campaigns">۱) یک محصول را پیشنهاد ویژه امروز کن</button>
+              <button data-admin-jump="products">۲) محصول را جستجو و وضعیتش را تغییر بده</button>
+              <button data-admin-jump="sellers">۳) وارد صفحه فروشنده شو و محصولاتش را ببین</button>
+              <button data-admin-jump="orders">۴) سفارش‌ها و رهگیری را بررسی کن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-kpi-grid" id="adminStats"></div>
+
+        <div class="admin-final-grid">
+          <div class="admin-card">
+            <div class="admin-card-head"><div><h3>خلاصه وضعیت</h3><p>آخرین وضعیت قابل مشاهده برای ادمین.</p></div></div>
+            <div id="adminOverviewSummary" class="campaign-pick-grid"></div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-head"><div><h3>میانبرهای مدیریتی</h3><p>دسترسی سریع به امکانات اصلی.</p></div></div>
+            <div class="admin-final-shortcuts">
+              <button data-admin-jump="campaigns">مدیریت ویژه‌ها</button>
+              <button data-admin-jump="products">همه محصولات</button>
+              <button data-admin-jump="sellers">بررسی فروشنده</button>
+              <button data-admin-jump="finance">گزارش مالی</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-channel-view" id="view-campaigns">
+        <div class="campaign-layout">
+          <div class="campaign-preview" id="campaignPreview">
+            <span class="admin-chip orange">Admin Campaign</span>
+            <h2>مدیریت صفحه اصلی</h2>
+            <p>محصولات را به پیشنهاد ویژه امروز یا محصولات ویژه منتخب ادمین اضافه کن.</p>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-head"><div><h2>انتخاب محصول برای صفحه اصلی</h2><p>جستجو، فیلتر و انتخاب سریع.</p></div></div>
+            <div class="admin-toolbar">
+              <label>جستجو<input id="campaignSearch" placeholder="نام محصول، فروشنده یا دسته"></label>
+              <label>دسته<select id="campaignCategoryFilter"><option value="">همه</option></select></label>
+              <label>فروشنده<select id="campaignSellerFilter"><option value="">همه</option></select></label>
+              <label>نمایش<select id="campaignFeaturedFilter"><option value="">همه</option><option value="featured">ویژه‌ها</option><option value="deal">پیشنهاد روز</option></select></label>
+            </div>
+            <div id="campaignProductsGrid" class="campaign-pick-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-channel-view" id="view-products">
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <div><h2>مدیریت محصولات سایت</h2><p>جستجو، فیلتر، ویژه‌کردن، فعال/غیرفعال‌سازی و رفتن به فروشنده.</p></div>
+            <button class="admin-channel-btn primary" data-admin-jump="campaigns">مدیریت ویژه‌ها</button>
+          </div>
+          <div class="admin-toolbar admin-toolbar-wide">
+            <label>جستجو<input id="adminProductSearch" placeholder="جستجو در نام، فروشنده، دسته، توضیح"></label>
+            <label>دسته<select id="adminProductCategoryFilter"><option value="">همه دسته‌ها</option></select></label>
+            <label>فروشنده<select id="adminProductSellerFilter"><option value="">همه فروشنده‌ها</option></select></label>
+            <label>وضعیت<select id="adminProductFeaturedFilter"><option value="">همه</option><option value="featured">فقط ویژه‌ها</option><option value="notFeatured">غیر ویژه</option></select></label>
+          </div>
+          <div id="adminProductsTable" class="admin-scroll-box"></div>
+        </div>
+      </section>
+
+      <section class="admin-channel-view" id="view-sellers">
+        <div class="admin-card">
+          <div class="admin-card-head"><div><h2>مدیریت فروشنده‌ها</h2><p>فعال‌سازی، غیرفعال‌سازی، جستجو و ورود به صفحه فروشنده.</p></div></div>
+          <div class="admin-toolbar">
+            <label>جستجو<input id="adminSellerSearch" placeholder="نام فروشگاه، مالک، تماس، ایمیل"></label>
+            <label>وضعیت<select id="adminSellerStatusFilter"><option value="">همه</option><option value="فعال">فعال</option><option value="در انتظار">در انتظار</option><option value="غیرفعال">غیرفعال</option></select></label>
+            <label>شهر<input id="adminSellerCityFilter" placeholder="مثلاً هرات"></label>
+            <label>مرتب‌سازی<select id="adminSellerSort"><option value="new">جدیدترین</option><option value="name">نام فروشگاه</option></select></label>
+          </div>
+          <div id="adminSellersTable" class="admin-scroll-box"></div>
+        </div>
+      </section>
+
+      <section class="admin-channel-view" id="view-orders">
+        <div class="admin-card">
+          <div class="admin-card-head"><div><h2>مدیریت سفارش‌ها</h2><p>نمایش، جستجو، فیلتر وضعیت و کنترل سفارش‌ها.</p></div></div>
+          <div class="admin-toolbar">
+            <label>جستجو<input id="adminOrdersSearch" placeholder="کد سفارش، مشتری، وضعیت"></label>
+            <label>وضعیت<select id="adminOrderStatusFilter"><option value="">همه</option><option value="در انتظار">در انتظار</option><option value="تحویل">تحویل</option><option value="ارسال">ارسال</option></select></label>
+            <label>پرداخت<select id="adminPaymentFilter"><option value="">همه</option><option value="cash">پرداخت هنگام تحویل</option><option value="bank">واریز بانکی</option></select></label>
+            <label>مرتب‌سازی<select id="adminOrderSort"><option value="new">جدیدترین</option><option value="amount">مبلغ بیشتر</option></select></label>
+          </div>
+          <div id="adminOrdersTable" class="admin-scroll-box"></div>
+        </div>
+      </section>
+
+      <section class="admin-channel-view" id="view-finance">
+        <div class="admin-card">
+          <div class="admin-card-head"><div><h2>مالی و کمیسیون</h2><p>کل فروش، سهم فروشنده‌ها و سهم sericamarket.</p></div></div>
+          <div class="admin-toolbar">
+            <label>بازه<select id="adminRangeSelect"><option value="today">امروز</option><option value="month" selected>این ماه</option><option value="year">امسال</option><option value="all">از ابتدا تاکنون</option><option value="custom">دلخواه</option></select></label>
+            <label>از تاریخ<input id="adminDateFrom" type="date"></label>
+            <label>تا تاریخ<input id="adminDateTo" type="date"></label>
+            <label>اعمال<button class="admin-channel-btn primary" type="button" id="applyAdminRangeBtn">محاسبه</button></label>
+          </div>
+          <div id="adminFinanceHighlights" class="admin-kpi-grid"></div>
+        </div>
+      </section>
+
+      
+      <section class="admin-channel-view" id="view-reviews">
+        <div class="admin-card">
+          <div class="admin-card-head"><div><h2>مدیریت نظرها و امتیازها</h2><p>نظرهای مشتریان را بررسی، تایید یا رد کن.</p></div></div>
+          <div class="admin-toolbar">
+            <label>جستجو<input id="adminReviewsSearch" placeholder="محصول، مشتری یا متن نظر"></label>
+            <label>وضعیت<select id="adminReviewsStatusFilter"><option value="">همه</option><option value="pending">در انتظار</option><option value="approved">تأیید شده</option><option value="rejected">رد شده</option></select></label>
+            <label>اعمال<button class="admin-channel-btn primary" type="button" onclick="adminRenderReviews()">جستجو</button></label>
+            <label>راهنما<span class="admin-empty" style="padding:9px">نظرهای تاییدشده در صفحه محصول نمایش می‌شود.</span></label>
+          </div>
+          <div id="adminReviewsTable"></div>
+        </div>
+      </section>
+
+      <section class="admin-channel-view" id="view-logs">
+        <div class="admin-card">
+          <div class="admin-card-head"><div><h2>فعالیت‌ها و خطاها</h2><p>برای نسخه آفلاین نمونه است؛ در اتصال شیت، از ActivityLogs و ErrorLogs خوانده می‌شود.</p></div></div>
+          <div id="adminLogsPanel" class="campaign-pick-grid"></div>
+        </div>
+      </section>
+
+      <section class="admin-channel-view" id="view-settings">
+        <div class="admin-card">
+          <div class="admin-card-head"><div><h2>تنظیمات و راهنمای نهایی</h2><p>چک‌لیست بستن پرونده ادمین.</p></div></div>
+          <div class="campaign-pick-grid">
+            <div class="admin-empty"><b>محصولات</b><br>جستجو، فیلتر، ویژه‌کردن و انتقال به صفحه فروشنده فعال شد.</div>
+            <div class="admin-empty"><b>فروشنده‌ها</b><br>فعال/غیرفعال‌سازی و صفحه اختصاصی فروشنده فعال شد.</div>
+            <div class="admin-empty"><b>صفحه اصلی</b><br>پیشنهاد روز و محصولات ویژه منتخب ادمین مدیریت می‌شود.</div>
+            <div class="admin-empty"><b>مالی</b><br>فروش، سهم فروشنده و سهم مارکت‌پلیس قابل مشاهده است.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const ADMIN_VIEW_META = {
+      overview:['نمای کلی مدیریت','خلاصه وضعیت و چک‌لیست تست نهایی ادمین.'],
+      campaigns:['صفحه اصلی و ویژه‌ها','مدیریت پیشنهاد ویژه امروز و محصولات ویژه منتخب ادمین.'],
+      products:['مدیریت محصولات','همه محصولات سایت با جستجو، فیلتر و عملیات مدیریتی.'],
+      sellers:['مدیریت فروشنده‌ها','بررسی، فعال‌سازی، غیرفعال‌سازی و صفحه فروشنده.'],
+      orders:['مدیریت سفارش‌ها','کنترل سفارش‌ها، پرداخت و وضعیت ارسال.'],
+      finance:['مالی و کمیسیون','کل فروش، سهم فروشنده‌ها و سهم sericamarket.'],
+      reviews:['نظرها و امتیازها','مدیریت، تأیید و رد نظرهای مشتریان.'],
+      logs:['فعالیت‌ها و خطاها','نمایش خلاصه فعالیت‌های مدیریتی و خطاها.'],
+      settings:['تنظیمات و راهنما','چک‌لیست نهایی پنل ادمین.']
+    };
+    function adminShowView(view){
+      view = view || 'overview';
+      document.querySelectorAll('.admin-channel-view').forEach(x=>x.classList.remove('active'));
+      document.getElementById('view-'+view)?.classList.add('active');
+      document.querySelectorAll('[data-admin-view]').forEach(x=>x.classList.toggle('active',x.dataset.adminView===view));
+      document.getElementById('adminViewTitle').textContent = ADMIN_VIEW_META[view]?.[0] || 'داشبورد ادمین';
+      document.getElementById('adminViewSubtitle').textContent = ADMIN_VIEW_META[view]?.[1] || '';
+      localStorage.setItem('sericamarket_admin_view',view);
+      document.getElementById('adminChannelSidebar')?.classList.remove('open');
+      if (typeof adminChannelRender === 'function') adminChannelRender(view);
+      if (view === 'reviews' && typeof adminRenderReviews === 'function') adminRenderReviews();
+      if (view === 'logs' && typeof adminFinalRenderLogs === 'function') adminFinalRenderLogs();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function adminFinalLogout(){
+      localStorage.removeItem('serica_admin');
+      location.href = 'admin-login.html';
+    }
+    function adminFinalRefresh(){
+      if (typeof adminChannelRefresh === 'function') adminChannelRefresh();
+      if (typeof adminFinalRenderLogs === 'function') adminFinalRenderLogs();
+    }
+    document.addEventListener('DOMContentLoaded',function(){
+      document.querySelectorAll('[data-admin-view]').forEach(btn=>btn.addEventListener('click',()=>adminShowView(btn.dataset.adminView)));
+      document.querySelectorAll('[data-admin-jump]').forEach(btn=>btn.addEventListener('click',()=>adminShowView(btn.dataset.adminJump)));
+      document.getElementById('adminMobileMenuBtn')?.addEventListener('click',()=>document.getElementById('adminChannelSidebar').classList.toggle('open'));
+      if (typeof adminChannelInit === 'function') adminChannelInit();
+      setTimeout(()=>adminShowView(localStorage.getItem('sericamarket_admin_view') || 'overview'),150);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sericamarket | پنل فروشنده حرفه‌ای</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="seller-operational-pro.css">
+</head>
+<body>
+<div class="sop-shell">
+<aside class="sop-side" id="sopSidebar">
+<div class="sop-brand"><img src="https://i.postimg.cc/4NNrPWQR/serica_s_logo.jpg"><div><h1>sericamarket</h1><p>بازار دیجیتال جاده ابریشم</p></div></div>
+<nav class="sop-menu"><button class="active" data-view="overview"><span>نمای کلی</span><i>🏠</i></button><button data-view="products"><span>محصولات من</span><i>📦</i></button><button data-view="add"><span>ثبت محصول جدید</span><i>➕</i></button><button data-view="orders"><span>سفارش‌های من</span><i>🧾</i></button><button data-view="tracking"><span>رهگیری سفارش</span><i>🚚</i></button><button data-view="finance"><span>درآمد و کمیسیون</span><i>💰</i></button><button data-view="store"><span>تنظیمات فروشگاه</span><i>⚙️</i></button><a href="index.html"><span>مشاهده سایت</span><i>↗</i></a></nav>
+<div class="sop-row" style="margin-top:16px;background:rgba(255,107,0,.11);border-color:rgba(255,107,0,.35)"><div><b id="sopSideName">فروشگاه</b><br><span id="sopSideStatus">تایید شده</span></div><span id="sopAvatar" class="sop-pill">س</span></div>
+</aside>
+<main class="sop-main">
+<header class="sop-top"><button class="sop-mobile" id="sopMobileBtn">☰ منو</button><div class="sop-title"><h2 id="sopPageTitle">نمای کلی</h2><p>مدیریت محصولات، موجودی، سفارش‌ها، رهگیری و درآمد فروشگاه</p></div><div><a class="sop-btn light" href="index.html">مشاهده سایت</a> <button class="sop-btn dark" onclick="sopLogout()">خروج</button></div></header>
+
+<section class="sop-view active" id="sop-overview"><div class="sop-hero"><div class="sop-hero-main"><h3 id="sopHeroTitle">داشبورد فروشنده</h3><p>از اینجا محصول ثبت کن، سفارش‌ها را مدیریت کن و درآمد فروشگاهت را ببین.</p></div><div class="sop-card"><h3>اولویت‌های امروز</h3><div class="sop-rowlist"><div class="sop-row"><b>بررسی سفارش‌های جدید</b><span>امروز</span></div><div class="sop-row"><b>تکمیل موجودی و قیمت</b><span>محصولات</span></div><div class="sop-row"><b>ثبت کد رهگیری</b><span>ارسال</span></div></div></div></div><div class="sop-kpis" id="sopKpiBox"></div><div class="sop-grid2"><div class="sop-card"><h3>آخرین سفارش‌ها</h3><div id="sopLatestOrders" class="sop-rowlist"></div></div><div class="sop-card"><h3>وضعیت فروشگاه</h3><div id="sopStoreStatus" class="sop-rowlist"></div></div></div></section>
+
+<section class="sop-view" id="sop-products"><div class="sop-card"><h3>محصولات من</h3><p class="sop-muted">جستجو، ویرایش، قیمت، موجودی و وضعیت محصولات فروشنده.</p><div class="sop-toolbar"><input id="sopProductSearch" placeholder="جستجو در محصولات..."><select id="sopProductStatus"><option value="">همه وضعیت‌ها</option><option value="active">فعال</option><option value="inactive">غیرفعال</option></select><button class="sop-btn primary" onclick="sopOpenNewProduct()">+ محصول جدید</button><button class="sop-btn light" onclick="sopInit()">تازه‌سازی</button></div><div class="sop-products" id="sopProducts"></div></div></section>
+
+<section class="sop-view" id="sop-add"><div class="sop-card"><h3>ثبت/ویرایش محصول</h3><form class="sop-form" id="sopProductForm"><input type="hidden" name="productId" id="sopFormProductId"><label>نام محصول<input name="name" id="sopFormName" required></label><label>دسته<input name="category" id="sopFormCategory" required></label><label>قیمت اصلی<input name="price" id="sopFormPrice" type="number" required></label><label>قیمت تخفیفی<input name="discountPrice" id="sopFormDiscount" type="number"></label><label>موجودی<input name="stock" id="sopFormStock" type="number" value="1"></label><label>وضعیت<select name="status" id="sopFormStatus"><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></label><label class="full">لینک تصویر اصلی<input name="imageUrl" id="sopFormImage"></label><label class="full">گالری تصاویر<textarea name="galleryImages" id="sopFormGallery" rows="2"></textarea></label><label class="full">توضیح کوتاه<textarea name="description" id="sopFormDesc" rows="3"></textarea></label><label class="full">توضیح کامل<textarea name="fullDescription" id="sopFormFull" rows="4"></textarea></label><button class="sop-btn primary full" id="sopSubmitProduct" type="submit">ثبت محصول</button><button class="sop-btn light full" type="button" onclick="sopResetForm()">پاک‌کردن فرم</button></form></div></section>
+
+<section class="sop-view" id="sop-orders"><div class="sop-card"><h3>سفارش‌های من</h3><div class="sop-toolbar"><input id="sopOrderSearch" placeholder="جستجو سفارش، مشتری، محصول..."><select id="sopOrderStatus"><option value="">همه</option><option value="Pending">در انتظار</option><option value="Preparing">آماده‌سازی</option><option value="Shipped">ارسال شد</option><option value="Delivered">تحویل شد</option><option value="Cancelled">لغو شد</option></select></div><div id="sopOrdersTable"></div></div></section>
+
+<section class="sop-view" id="sop-tracking"><div class="sop-card"><h3>رهگیری سفارش</h3><div class="sop-toolbar"><input id="sopTrackingInput" placeholder="کد سفارش یا رهگیری..."><button class="sop-btn primary" onclick="sopTrack()">جستجو</button></div><div id="sopTrackingResult"></div></div></section>
+
+<section class="sop-view" id="sop-finance"><div class="sop-card"><h3>درآمد و کمیسیون</h3><div class="sop-toolbar"><select id="sopFinanceRange"><option value="all">همه</option><option value="today">امروز</option><option value="month">این ماه</option><option value="year">امسال</option></select></div><div class="sop-kpis" id="sopFinanceCards"></div><div id="sopFinanceTable"></div></div></section>
+
+<section class="sop-view" id="sop-store"><div class="sop-card"><h3>تنظیمات فروشگاه</h3><div id="sopStoreInfo"></div></div></section>
+</main></div>
+
+<div class="sop-modal" id="sopOrderModal"><div class="sop-modal-card"><div class="sop-modal-head"><h3>مدیریت سفارش</h3><button class="sop-btn light" onclick="sopCloseOrder()">بستن</button></div><form class="sop-form" id="sopOrderForm"><input type="hidden" name="orderItemId" id="sopModalOrderItemId"><label>وضعیت سفارش<select name="itemStatus" id="sopModalItemStatus"><option value="Pending">در انتظار</option><option value="Preparing">در حال آماده‌سازی</option><option value="Shipped">ارسال شد</option><option value="Delivered">تحویل شد</option><option value="Cancelled">لغو شد</option></select></label><label>وضعیت ارسال<select name="deliveryStatus" id="sopModalDelivery"><option value="Preparing">در حال آماده‌سازی</option><option value="Ready">آماده ارسال</option><option value="Shipped">ارسال شد</option><option value="InTransit">در مسیر</option><option value="Delivered">تحویل شد</option><option value="Cancelled">لغو شد</option></select></label><label class="full">کد رهگیری<input name="trackingCode" id="sopModalTracking"></label><button class="sop-btn primary full" type="submit">ذخیره وضعیت</button></form></div></div>
+<script src="app.js"></script><script src="seller-operational-pro.js"></script>
+</body></html>

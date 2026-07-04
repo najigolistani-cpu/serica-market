@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>همکاری با sericamarket | فروشنده</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="seller-dashboard-page seller-partnership-page">
+<header class="serica-clean-header serica-unified-header">
+  <div class="serica-clean-header-inner">
+    <div class="serica-clean-brand">
+      <div class="serica-clean-logo" aria-label="sericamarket logo">S</div>
+      <div class="serica-brand-text"><strong>sericamarket</strong><span>بازار دیجیتال جاده ابریشم</span></div>
+    </div>
+    <nav class="serica-clean-actions">
+      <a href="seller-dashboard.html">داشبورد</a>
+      <a href="seller-product-smart.html">ثبت محصول</a>
+      <a href="seller-product-import.html">ورود گروهی اکسل</a>
+      <a href="index.html">خانه</a>
+    </nav>
+  </div>
+</header>
+
+<main id="sellerPartnershipRoot" class="container seller-pro-shell">
+  <section class="seller-pro-hero card partnership-hero">
+    <div>
+      <p class="eyebrow">همکاری با sericamarket</p>
+      <h1 id="partnershipStoreTitle">شرایط همکاری، درصدها و تسویه</h1>
+      <p>این صفحه برای اطلاعات مهم همکاری طراحی شده تا داشبورد اصلی شلوغ و گیج‌کننده نشود.</p>
+    </div>
+    <div class="seller-pro-hero-actions">
+      <a class="btn-secondary" href="seller-dashboard.html">بازگشت به داشبورد</a>
+    </div>
+  </section>
+
+  <section class="seller-top-stats partnership-stats" id="sellerPartnershipStats"></section>
+
+  <section class="seller-overview-grid partnership-grid">
+    <div class="card seller-focus-card">
+      <div class="panel-head compact"><div><h3>تقسیم درآمد</h3><span>سهم فروشنده و سهم مارکت‌پلیس</span></div></div>
+      <div id="sellerRevenueSplit"></div>
+    </div>
+    <div class="card seller-focus-card">
+      <div class="panel-head compact"><div><h3>تسویه حساب</h3><span>وضعیت فعلی و راهنمای تسویه</span></div></div>
+      <div id="sellerSettlementInfo"></div>
+    </div>
+  </section>
+
+  <section class="seller-overview-grid partnership-grid">
+    <div class="card seller-focus-card">
+      <div class="panel-head compact"><div><h3>قوانین همکاری</h3><span>موارد اصلی که فروشنده باید رعایت کند</span></div></div>
+      <div id="sellerRulesList"></div>
+    </div>
+    <div class="card seller-focus-card">
+      <div class="panel-head compact"><div><h3>پشتیبانی و مدارک</h3><span>راه‌های ارتباطی و وضعیت تکمیل حساب</span></div></div>
+      <div id="sellerSupportInfo"></div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+<script>document.addEventListener('DOMContentLoaded', loadSellerPartnershipPage);</script>
+</body>
+</html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>sericamarket | بازار دیجیتال جاده ابریشم</title><link rel="stylesheet" href="style.css">
+<style>
+body{background:#f6f6f7}.site-header{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid #ffeadb}.header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand .logo{width:58px;height:58px;border-radius:18px;object-fit:cover}.nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.nav a,.category-summary{font-weight:900;color:#111;text-decoration:none}.seller-entry-link{background:#fff2e8!important;color:#ff6b00!important;border:1px solid #ffd0ad;border-radius:999px;padding:11px 16px!important}.category-menu{position:relative}.category-summary{list-style:none;cursor:pointer}.category-summary::-webkit-details-marker{display:none}.category-panel{position:absolute;top:38px;right:0;width:340px;max-height:430px;overflow:auto;background:#fff;border:1px solid #f1dfd2;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.16);padding:14px;z-index:100}.category-grid{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}.category-card{display:flex!important;align-items:center;gap:10px;text-align:right!important;min-height:auto!important;padding:12px 14px!important;border-radius:16px!important}.category-card .icon{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#fff2e8}.category-card span{font-size:12px;color:#667085}.hero-wrap{padding:42px 0 8px}.banner-slider{min-height:370px;border-radius:34px;overflow:hidden;box-shadow:0 22px 55px rgba(0,0,0,.12)}.banner-fallback{min-height:370px;background:radial-gradient(circle at 14% 82%,rgba(255,107,0,.42),transparent 28%),linear-gradient(135deg,#151515,#7b360e 55%,#ff6b00);display:grid;place-items:center;text-align:center;color:#fff}.banner-content h2{font-size:50px;line-height:1.45;margin:18px 0 10px}.banner-content p{font-size:17px}.btn-primary{border-radius:16px;box-shadow:0 12px 28px rgba(255,107,0,.25)}.highlights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-24px;position:relative;z-index:2}.highlight-card{border:1px solid #eee;border-radius:22px;background:#fff;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.06)}.highlight-card strong{font-size:18px}.trust-strip{padding:28px 0}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.trust-item{background:#111;color:#fff;border-radius:22px;padding:20px;text-align:center}.trust-item b{display:block;font-size:22px;color:#ff8a2a}.section-block{padding:34px 0}.home-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.search-shell{flex:1;min-width:280px}.admin-feature-note{background:#fff7f0;border:1px solid #ffd6b8;color:#9a3d00;border-radius:18px;padding:13px 16px;font-weight:800}.deal-card,.loading-card{border-radius:26px!important;box-shadow:0 15px 40px rgba(0,0,0,.06)}.seller-cta{margin:42px 0 22px;background:linear-gradient(135deg,#111,#54280d,#ff6b00);color:#fff;border-radius:30px;padding:32px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center;box-shadow:0 20px 60px rgba(0,0,0,.14)}.seller-cta h2{font-size:34px;margin:0 0 10px}.seller-cta p{color:#fff;opacity:.9}.seller-cta .btn-primary{display:inline-block;margin-top:10px}.seller-cta-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:18px}.footer-pro{background:#111;color:#fff;margin-top:40px;padding:42px 0 20px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}.footer-pro a{color:#fff;text-decoration:none}.footer-pro p,.footer-pro li{color:#d0d5dd}.footer-title{color:#ff8a2a;font-weight:900;margin-bottom:12px}.socials{display:flex;gap:10px;flex-wrap:wrap}.socials a{background:#242424;border-radius:14px;padding:10px 12px}.footer-bottom{border-top:1px solid #333;margin-top:24px;padding-top:16px;color:#b8b8b8;text-align:center}.back-top{position:fixed;left:24px;bottom:24px;width:52px;height:52px;border:0;border-radius:50%;background:#111;color:#fff;font-size:24px;box-shadow:0 16px 40px rgba(0,0,0,.25);z-index:120;cursor:pointer}.back-top:hover{background:#ff6b00}.mini-cats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}.mini-cats span{background:#fff;border:1px solid #eee;border-radius:999px;padding:10px 14px;font-weight:800;color:#344054}@media(max-width:900px){.header-inner{display:grid;gap:12px}.nav{overflow:auto;white-space:nowrap;flex-wrap:nowrap}.category-panel{right:auto;left:0;width:300px}.banner-content h2{font-size:32px}.highlights-grid,.trust-grid,.footer-grid,.seller-cta{grid-template-columns:1fr}.banner-slider,.banner-fallback{min-height:300px}}
+</style>
+<style id="serica-image-zoom-final">
+
+/* ===== sericamarket FINAL Image Display + Hover Zoom Fix ===== */
+.product-media,
+.product-media-ultra,
+.product-card .product-media,
+.product-card-ultra .product-media-ultra,
+.seller-product-image,
+.seller-product-card .seller-product-image,
+.seller-real-product,
+.product-card,
+.product-card-ultra {
+  overflow: hidden !important;
+}
+
+.product-card img,
+.product-card-ultra img,
+.product-media img,
+.product-media-ultra img,
+.seller-product-card img,
+.seller-real-product img,
+.product-image,
+.product-thumb,
+.product-img,
+.card-product-image {
+  width: 100% !important;
+  height: 180px !important;
+  max-height: 180px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #fff !important;
+  padding: 8px !important;
+  display: block !important;
+  transform: scale(1) !important;
+  transition: transform .35s ease, filter .35s ease, box-shadow .35s ease !important;
+  will-change: transform !important;
+}
+
+.product-card:hover img,
+.product-card-ultra:hover img,
+.product-media:hover img,
+.product-media-ultra:hover img,
+.seller-product-card:hover img,
+.seller-real-product:hover img {
+  transform: scale(1.16) !important;
+  filter: saturate(1.06) contrast(1.03) !important;
+}
+
+.product-card:hover,
+.product-card-ultra:hover,
+.seller-product-card:hover,
+.seller-real-product:hover {
+  box-shadow: 0 18px 42px rgba(15, 23, 42, .11) !important;
+}
+
+.product-detail-image img,
+.detail-product-image img,
+.product-details-image img,
+.product-gallery-main img,
+.main-product-image img {
+  width: 100% !important;
+  max-height: 480px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #fff !important;
+  padding: 10px !important;
+  transition: transform .35s ease !important;
+}
+
+.product-detail-image:hover img,
+.detail-product-image:hover img,
+.product-details-image:hover img,
+.product-gallery-main:hover img,
+.main-product-image:hover img {
+  transform: scale(1.08) !important;
+}
+
+@media (max-width: 768px) {
+  .product-card img,
+  .product-card-ultra img,
+  .product-media img,
+  .product-media-ultra img,
+  .seller-product-card img,
+  .seller-real-product img,
+  .product-image,
+  .product-thumb,
+  .product-img,
+  .card-product-image {
+    height: 145px !important;
+    max-height: 145px !important;
+    object-fit: contain !important;
+    padding: 6px !important;
+    transform: none !important;
+  }
+
+  .product-card:hover img,
+  .product-card-ultra:hover img,
+  .product-media:hover img,
+  .product-media-ultra:hover img,
+  .seller-product-card:hover img,
+  .seller-real-product:hover img {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .product-card img,
+  .product-card-ultra img,
+  .product-media img,
+  .product-media-ultra img,
+  .seller-product-card img,
+  .seller-real-product img,
+  .product-image,
+  .product-thumb,
+  .product-img,
+  .card-product-image {
+    height: 132px !important;
+    max-height: 132px !important;
+  }
+}
+
+</style>
+<style id="serica-dk-gallery-final-css">
+
+/* =========================================================
+   sericamarket Digikala Style Gallery FINAL
+   CSS error safe patch + full image + hover zoom + thumbnails
+========================================================= */
+.seller-store-inline,
+.seller-store-ultra,
+.product-card .seller-store-inline,
+.product-card .seller-store-ultra {
+  display: grid !important;
+  grid-template-columns: 34px 1fr auto !important;
+  grid-template-areas: "logo name badge" !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 34px !important;
+  margin: 2px 0 1px !important;
+  overflow: visible !important;
+}
+.product-card img,
+.product-card-ultra img,
+.product-media img,
+.product-media-ultra img,
+.seller-product-card img,
+.seller-real-product img,
+.product-image,
+.product-thumb,
+.product-img,
+.card-product-image {
+  width: 100% !important;
+  height: 180px !important;
+  max-height: 180px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #fff !important;
+  padding: 8px !important;
+  display: block !important;
+  transform: scale(1) !important;
+  transition: transform .35s ease, filter .35s ease !important;
+}
+.product-card:hover img,
+.product-card-ultra:hover img,
+.product-media:hover img,
+.product-media-ultra:hover img,
+.seller-product-card:hover img,
+.seller-real-product:hover img {
+  transform: scale(1.14) !important;
+  filter: saturate(1.06) contrast(1.03) !important;
+}
+.serica-dk-gallery {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 7px 9px 2px !important;
+  overflow-x: auto !important;
+  scrollbar-width: thin !important;
+  direction: rtl !important;
+}
+.serica-dk-gallery img {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+  object-fit: cover !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  border: 1px solid #e5e7eb !important;
+  background: #fff !important;
+  transform: none !important;
+  opacity: .72 !important;
+  transition: border-color .2s ease, box-shadow .2s ease, opacity .2s ease !important;
+}
+.serica-dk-gallery img:hover,
+.serica-dk-gallery img.active {
+  opacity: 1 !important;
+  border-color: #ff6b00 !important;
+  box-shadow: 0 0 0 3px rgba(255,107,0,.14) !important;
+}
+.serica-dk-detail-gallery {
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  margin-top: 14px !important;
+  direction: rtl !important;
+}
+.serica-dk-detail-gallery img {
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  object-fit: cover !important;
+  border-radius: 15px !important;
+  border: 1px solid #e5e7eb !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  background: #fff !important;
+  transform: none !important;
+}
+.serica-dk-detail-gallery img:hover,
+.serica-dk-detail-gallery img.active {
+  border-color: #ff6b00 !important;
+  box-shadow: 0 0 0 4px rgba(255,107,0,.14) !important;
+}
+.product-detail-image img,
+.detail-product-image img,
+.product-details-image img,
+.product-gallery-main img,
+.main-product-image img {
+  object-fit: contain !important;
+  background: #fff !important;
+}
+@media (max-width: 768px) {
+  .product-card img,
+  .product-card-ultra img,
+  .product-media img,
+  .product-media-ultra img,
+  .seller-product-card img,
+  .seller-real-product img,
+  .product-image,
+  .product-thumb,
+  .product-img,
+  .card-product-image {
+    height: 145px !important;
+    max-height: 145px !important;
+    object-fit: contain !important;
+    transform: none !important;
+    padding: 6px !important;
+  }
+  .product-card:hover img,
+  .product-card-ultra:hover img,
+  .product-media:hover img,
+  .product-media-ultra:hover img,
+  .seller-product-card:hover img,
+  .seller-real-product:hover img { transform: none !important; }
+  .serica-dk-gallery img { width: 32px !important; height: 32px !important; min-width: 32px !important; }
+}
+@media (max-width: 420px) {
+  .product-card img,
+  .product-card-ultra img,
+  .product-media img,
+  .product-media-ultra img,
+  .seller-product-card img,
+  .seller-real-product img,
+  .product-image,
+  .product-thumb,
+  .product-img,
+  .card-product-image { height: 132px !important; max-height: 132px !important; }
+}
+
+</style>
+<style id="serica-dynamic-display-fix-css">
+
+/* =====================================================
+   sericamarket Dynamic Banner DISPLAY FIX
+   حل مشکل خام دیده شدن و پشت‌سرهم آمدن بنرها
+===================================================== */
+
+/* مخفی کردن ساختار خام قبلی اگر همزمان ساخته شده باشد */
+.banner-slide:not(.dynamic-hero-slide),
+.hero-slide:not(.dynamic-hero-slide) {
+  display: none !important;
+}
+
+/* فقط اسلاید فعال قبلی، اگر توسط کد قدیمی مانده، خام نمایش داده نشود */
+.banner-slider > .banner-slide,
+.banner-fallback > .banner-slide,
+.hero > .hero-slide {
+  position: absolute !important;
+  inset: 0 !important;
+}
+
+/* کانتینر اصلی بنر */
+#dynamicHeroBanner,
+.dynamic-hero,
+.hero-dynamic {
+  position: relative !important;
+  display: block !important;
+  width: min(100%, 1240px) !important;
+  height: 430px !important;
+  min-height: 430px !important;
+  margin: 0 auto 26px !important;
+  overflow: hidden !important;
+  border-radius: 0 0 28px 28px !important;
+  background: #111827 !important;
+  box-shadow: 0 18px 46px rgba(15, 23, 42, .08) !important;
+}
+
+/* هر اسلاید حتماً روی هم قرار بگیرد */
+#dynamicHeroBanner .dynamic-hero-slide,
+.dynamic-hero .dynamic-hero-slide,
+.hero-dynamic .dynamic-hero-slide {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: scale(1.05) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  transition: opacity .8s ease, visibility .8s ease, transform 1.2s ease !important;
+  z-index: 1 !important;
+}
+
+/* فقط اسلاید فعال دیده شود */
+#dynamicHeroBanner .dynamic-hero-slide.active,
+.dynamic-hero .dynamic-hero-slide.active,
+.hero-dynamic .dynamic-hero-slide.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: scale(1) !important;
+  z-index: 2 !important;
+}
+
+/* سایه سمت راست پشت متن */
+#dynamicHeroBanner::before,
+.dynamic-hero::before,
+.hero-dynamic::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    270deg,
+    rgba(0,0,0,.72) 0%,
+    rgba(0,0,0,.48) 36%,
+    rgba(0,0,0,.16) 70%,
+    transparent 100%
+  ) !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+}
+
+/* متن روی بنر */
+#dynamicHeroBanner .dynamic-hero-content,
+.dynamic-hero .dynamic-hero-content,
+.hero-dynamic .dynamic-hero-content {
+  position: relative !important;
+  z-index: 5 !important;
+  max-width: 620px !important;
+  padding: 78px 56px !important;
+  color: #fff !important;
+  text-align: right !important;
+}
+
+.dynamic-hero-badge {
+  display: inline-flex !important;
+  background: rgba(255,107,0,.95) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  padding: 7px 13px !important;
+  font-weight: 900 !important;
+  font-size: 12px !important;
+  margin-bottom: 12px !important;
+}
+
+.dynamic-hero-content h2 {
+  margin: 0 0 12px !important;
+  font-size: clamp(32px, 4.6vw, 58px) !important;
+  line-height: 1.28 !important;
+  color: #fff !important;
+  text-shadow: 0 3px 14px rgba(0,0,0,.25) !important;
+}
+
+.dynamic-hero-content p {
+  margin: 0 0 20px !important;
+  color: #f8fafc !important;
+  line-height: 2 !important;
+  font-size: clamp(14px, 1.45vw, 18px) !important;
+}
+
+.dynamic-hero-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 44px !important;
+  padding: 11px 22px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #ff6b00, #ff8a2a) !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  font-weight: 950 !important;
+  box-shadow: 0 16px 34px rgba(255,107,0,.3) !important;
+}
+
+/* دات‌ها */
+.dynamic-hero-controls {
+  position: absolute !important;
+  z-index: 8 !important;
+  bottom: 18px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  gap: 8px !important;
+}
+
+.dynamic-hero-dot {
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  background: rgba(255,255,255,.62) !important;
+  cursor: pointer !important;
+}
+
+.dynamic-hero-dot.active {
+  width: 25px !important;
+  border-radius: 999px !important;
+  background: #ff6b00 !important;
+}
+
+/* موبایل */
+@media (max-width: 768px) {
+  #dynamicHeroBanner,
+  .dynamic-hero,
+  .hero-dynamic {
+    width: 100% !important;
+    height: 290px !important;
+    min-height: 290px !important;
+    border-radius: 0 0 22px 22px !important;
+  }
+
+  #dynamicHeroBanner .dynamic-hero-content,
+  .dynamic-hero .dynamic-hero-content,
+  .hero-dynamic .dynamic-hero-content {
+    padding: 38px 20px !important;
+    max-width: 94% !important;
+  }
+
+  .dynamic-hero-content h2 {
+    font-size: 27px !important;
+  }
+
+  .dynamic-hero-content p {
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+  }
+}
+
+</style>
+<style id="serica-banner-text-shadow-fix">
+
+/* =====================================================
+   sericamarket Banner Text Readability Fix
+   سایه فقط پشت متن باشد و متن جلوی سایه دیده شود
+===================================================== */
+
+/* لایه عمومی بنر خیلی تیره نباشد */
+#dynamicHeroBanner::before,
+.dynamic-hero::before,
+.hero-dynamic::before {
+  background: linear-gradient(
+    270deg,
+    rgba(0,0,0,.36) 0%,
+    rgba(0,0,0,.22) 34%,
+    rgba(0,0,0,.06) 68%,
+    transparent 100%
+  ) !important;
+  z-index: 2 !important;
+}
+
+/* خود متن بالاتر از همه لایه‌ها */
+#dynamicHeroBanner .dynamic-hero-content,
+.dynamic-hero .dynamic-hero-content,
+.hero-dynamic .dynamic-hero-content {
+  position: relative !important;
+  z-index: 10 !important;
+  isolation: isolate !important;
+}
+
+/* باکس نرم پشت متن، نه روی متن */
+#dynamicHeroBanner .dynamic-hero-content::before,
+.dynamic-hero .dynamic-hero-content::before,
+.hero-dynamic .dynamic-hero-content::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -18px -22px -18px -28px !important;
+  background: linear-gradient(
+    270deg,
+    rgba(0,0,0,.55),
+    rgba(0,0,0,.28),
+    rgba(0,0,0,0)
+  ) !important;
+  border-radius: 28px !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+/* خوانایی متن */
+.dynamic-hero-content h2,
+.dynamic-hero-content p,
+.dynamic-hero-badge,
+.dynamic-hero-btn {
+  position: relative !important;
+  z-index: 11 !important;
+}
+
+.dynamic-hero-content h2 {
+  color: #ffffff !important;
+  text-shadow: 0 3px 12px rgba(0,0,0,.52) !important;
+}
+
+.dynamic-hero-content p {
+  color: #f9fafb !important;
+  text-shadow: 0 2px 8px rgba(0,0,0,.42) !important;
+}
+
+/* متن در موبایل هم خوانا بماند */
+@media (max-width: 768px) {
+  #dynamicHeroBanner .dynamic-hero-content::before,
+  .dynamic-hero .dynamic-hero-content::before,
+  .hero-dynamic .dynamic-hero-content::before {
+    inset: -12px -12px -12px -16px !important;
+    border-radius: 20px !important;
+    background: linear-gradient(
+      270deg,
+      rgba(0,0,0,.58),
+      rgba(0,0,0,.30),
+      rgba(0,0,0,0)
+    ) !important;
+  }
+}
+
+</style>
+<style id="serica-full-view-banner-final">
+
+/* =====================================================
+   sericamarket Banner Full View + Clean Text Shadow FINAL
+   - بنر فول‌ویو
+   - سایه منظم فقط پشت متن
+   - حذف حالت باکس تیره نامرتب
+===================================================== */
+.hero-wrap{
+  padding:0 0 26px !important;
+  margin:0 !important;
+}
+.hero-wrap > .container,
+.hero-wrap .container{
+  width:100% !important;
+  max-width:none !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+}
+#bannerSlider.banner-slider,
+.banner-slider{
+  width:100% !important;
+  max-width:none !important;
+  height:440px !important;
+  min-height:440px !important;
+  margin:0 auto !important;
+  border-radius:0 0 34px 34px !important;
+  overflow:hidden !important;
+  background:#111827 !important;
+  box-shadow:0 22px 56px rgba(15,23,42,.13) !important;
+}
+#bannerSlider .slides-wrap,
+.banner-slider .slides-wrap,
+#bannerSlider .banner-slide,
+.banner-slider .banner-slide{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+}
+#bannerSlider .banner-slide,
+.banner-slider .banner-slide{
+  background-size:cover !important;
+  background-position:center center !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  transform:scale(1.035) !important;
+  transition:opacity .75s ease, visibility .75s ease, transform 1.15s ease !important;
+}
+#bannerSlider .banner-slide.active,
+.banner-slider .banner-slide.active{
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:scale(1) !important;
+}
+/* سایه عمومی بسیار ملایم، نه جلوی متن */
+#bannerSlider .banner-slide::before,
+.banner-slider .banner-slide::before{
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  background:linear-gradient(270deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.10) 34%,rgba(0,0,0,.03) 68%,transparent 100%) !important;
+  z-index:1 !important;
+  pointer-events:none !important;
+}
+/* باکس رمانتیک و منظم پشت متن */
+#bannerSlider .banner-content,
+.banner-slider .banner-content{
+  position:relative !important;
+  z-index:3 !important;
+  width:min(500px,42vw) !important;
+  max-width:500px !important;
+  margin:0 clamp(22px,7vw,110px) 0 0 !important;
+  padding:32px 34px !important;
+  color:#fff !important;
+  text-align:right !important;
+  isolation:isolate !important;
+  border-radius:30px !important;
+  background:linear-gradient(270deg,rgba(17,24,39,.48),rgba(17,24,39,.25),rgba(17,24,39,.10)) !important;
+  border:1px solid rgba(255,255,255,.15) !important;
+  box-shadow:0 22px 60px rgba(0,0,0,.18) !important;
+  backdrop-filter:blur(8px) !important;
+}
+#bannerSlider .banner-content::before,
+.banner-slider .banner-content::before{
+  content:"" !important;
+  position:absolute !important;
+  inset:-10px -12px !important;
+  z-index:-1 !important;
+  border-radius:34px !important;
+  background:radial-gradient(circle at 92% 25%,rgba(255,107,0,.28),transparent 34%),linear-gradient(270deg,rgba(0,0,0,.36),rgba(0,0,0,.14),transparent) !important;
+  pointer-events:none !important;
+}
+#bannerSlider .banner-content .badge,
+.banner-slider .banner-content .badge{
+  display:inline-flex !important;
+  background:rgba(255,107,0,.95) !important;
+  color:#fff !important;
+  border-radius:999px !important;
+  padding:7px 13px !important;
+  font-size:12px !important;
+  font-weight:900 !important;
+  margin-bottom:10px !important;
+}
+#bannerSlider .banner-content h2,
+.banner-slider .banner-content h2{
+  color:#fff !important;
+  font-size:clamp(30px,4vw,54px) !important;
+  line-height:1.35 !important;
+  margin:10px 0 8px !important;
+  text-shadow:0 4px 18px rgba(0,0,0,.44) !important;
+}
+#bannerSlider .banner-content p,
+.banner-slider .banner-content p{
+  color:#f9fafb !important;
+  font-size:clamp(13px,1.35vw,17px) !important;
+  line-height:1.9 !important;
+  margin:0 0 16px !important;
+  text-shadow:0 2px 10px rgba(0,0,0,.34) !important;
+}
+#bannerSlider .banner-content .btn-primary,
+.banner-slider .banner-content .btn-primary{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:42px !important;
+  padding:10px 20px !important;
+  border-radius:999px !important;
+  background:linear-gradient(135deg,#ff6b00,#ff8a2a) !important;
+  color:#fff !important;
+  font-weight:950 !important;
+  text-decoration:none !important;
+  box-shadow:0 14px 30px rgba(255,107,0,.28) !important;
+}
+#bannerSlider .slider-controls,
+.banner-slider .slider-controls{
+  left:50% !important;
+  right:auto !important;
+  bottom:18px !important;
+  transform:translateX(-50%) !important;
+  width:auto !important;
+  min-width:310px !important;
+  padding:9px 14px !important;
+  border-radius:999px !important;
+  background:rgba(17,24,39,.32) !important;
+  backdrop-filter:blur(10px) !important;
+  box-shadow:0 12px 28px rgba(0,0,0,.12) !important;
+}
+#bannerSlider .slider-btn,
+.banner-slider .slider-btn{
+  background:#fff !important;
+  color:#ff6b00 !important;
+}
+#bannerSlider .slider-dots button.active,
+.banner-slider .slider-dots button.active{
+  background:#ff6b00 !important;
+}
+@media(max-width:900px){
+  #bannerSlider.banner-slider,
+  .banner-slider{
+    height:320px !important;
+    min-height:320px !important;
+    border-radius:0 0 24px 24px !important;
+  }
+  #bannerSlider .banner-slide,
+  .banner-slider .banner-slide{
+    justify-content:center !important;
+  }
+  #bannerSlider .banner-content,
+  .banner-slider .banner-content{
+    width:calc(100% - 34px) !important;
+    max-width:none !important;
+    margin:0 auto !important;
+    padding:24px 22px !important;
+    border-radius:24px !important;
+  }
+  #bannerSlider .banner-content h2,
+  .banner-slider .banner-content h2{
+    font-size:28px !important;
+  }
+  #bannerSlider .slider-controls,
+  .banner-slider .slider-controls{
+    min-width:250px !important;
+    bottom:12px !important;
+  }
+}
+
+</style>
+</head><body><header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><img class="logo" src="https://i.postimg.cc/4NNrPWQR/serica_s_logo.jpg" alt="sericamarket"><div><h1>sericamarket</h1><p>بازار دیجیتال جاده ابریشم</p></div></a><nav class="nav"><a href="index.html">خانه</a><details class="category-menu"><summary class="category-summary">همه دسته‌ها ▾</summary><div class="category-panel"><div id="categoriesGrid" class="category-grid"></div></div></details><a href="#featuredProducts">محصولات ویژه</a><a href="#newProducts">جدیدترین‌ها</a><a href="track-order.html">پیگیری سفارش</a><a href="cart.html">سبد خرید</a><a href="account.html">حساب مشتری</a><a class="seller-entry-link" href="seller-register.html">ثبت‌نام/ورود فروشنده</a></nav></div></header><main><section class="hero-wrap"><div class="container"><div id="bannerSlider" class="banner-slider"><div class="banner-fallback sericamarket-custom-banner"><div class="banner-content"><span class="badge">بازار دیجیتال جاده ابریشم</span><h2>sericamarket</h2><p class="hero-subtitle">خرید آسان • فروش مطمئن • اتصال مستقیم به فروشندگان معتبر</p><div class="hero-cta-row"><a class="hero-cta primary" href="#featuredProducts">شروع خرید</a><a class="hero-cta secondary" href="seller-register.html">ثبت فروشگاه</a></div><a class="btn-primary" href="#featuredProducts">مشاهده محصولات</a><div class="mini-cats"><span>خوراکی</span><span>پوشاک</span><span>آرایشی</span><span>خانه</span><span>دیجیتال</span></div></div></div></div></div></section><section id="dealOfDay" class="section-block"><div class="container"><div class="section-head"><div><span class="section-kicker">Admin Deal</span><h2>پیشنهاد ویژه امروز</h2><p>این بخش در اختیار ادمین است؛ ادمین می‌تواند فروشنده و محصول مشخص را برای کمپین روز انتخاب کند.</p></div></div><div id="dealContainer" class="deal-card loading-card">در حال بارگذاری پیشنهاد روز...</div></div></section><section id="featuredProducts" class="section-block"><div class="container"><div class="section-head"><div><h2>محصولات پیشنهادی امروز</h2></div></div><div class="home-tools"><div class="search-shell"><span>🔎</span><input id="homeSearchInput" placeholder="جستجوی محصول، دسته یا فروشنده"></div></div><div id="featuredProductsGrid" class="product-grid featured-marquee-track"></div></div></section><section id="newProducts" class="section-block"><div class="container"><div class="section-head"><div><span class="section-kicker">New</span><h2>جدیدترین محصولات</h2></div></div><div id="newProductsGrid" class="product-grid"></div></div></section><section class="container"><div class="seller-cta"><div><h2>فروشگاهت را رایگان وارد sericamarket کن 🚀</h2><p>در Launch Mode، فروشندگان اولیه بدون کمیسیون شروع می‌کنند؛ محصولاتت را ثبت کن، سفارش بگیر و اعتماد مشتریان را بساز.</p><a class="btn-primary" href="seller-register.html">شروع فروش در sericamarket</a></div><div class="seller-cta-box"><strong>مزایای فروشنده</strong><p>ثبت رایگان، مدیریت محصول، سفارش‌ها، گزارش فروش، کمیسیون شفاف و نشان فروشنده اولیه sericamarket.</p></div></div></section></main><div id="quickViewModal" class="quick-modal"><div class="quick-box"><button class="quick-close">×</button><div id="quickViewBody"></div></div></div><footer class="footer-pro"><div class="container footer-grid"><div><strong style="font-size:28px">sericamarket</strong><p>sericamarket بازار دیجیتال جاده ابریشم برای اتصال خریداران با فروشندگان معتبر است. هدف ما خرید آسان، فروش مطمئن و رشد فروشگاه‌های محلی است.</p></div><div><div class="footer-title">لینک‌های سریع</div><p><a href="index.html">خانه</a></p><p><a href="seller-register.html">فروشنده شوید</a></p><p><a href="track-order.html">پیگیری سفارش</a></p><p><a href="account.html">حساب مشتری</a></p></div><div><div class="footer-title">تماس با ما</div><p>WhatsApp: +93 789289755 </p><p>Email: serica.af@gmail.com</p><p>Herat / Afghanistan</p></div><div><div class="footer-title">شبکه‌های اجتماعی</div><div class="socials"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Telegram</a><a href="#">WhatsApp</a><a href="#">YouTube</a></div></div></div><div class="container footer-bottom">© sericamarket — خرید آسان، فروش مطمئن</div></footer><button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button><script src="app.js"></script><script>document.addEventListener("DOMContentLoaded", loadHomePage);</script><script id="serica-dk-gallery-final-js">
+
+/* =========================================================
+   sericamarket Digikala Style Gallery FINAL JS
+========================================================= */
+(function(){
+  function parseImages(gallery, main){
+    var out=[]; if(main) out.push(String(main).trim());
+    if(gallery){ String(gallery).split(/[,|;]/).map(function(x){return x.trim();}).filter(Boolean).forEach(function(url){ if(out.indexOf(url)===-1) out.push(url); }); }
+    return out.filter(Boolean);
+  }
+  function productArrays(){ return [window.products,window.allProducts,window.sericaProducts,window.PRODUCTS,window.productList,window.filteredProducts].filter(Array.isArray); }
+  function productFromCard(card){
+    var id=card.getAttribute('data-product-id')||card.dataset.productId||card.getAttribute('data-id')||'';
+    var srcs=productArrays();
+    if(id){ for(var i=0;i<srcs.length;i++){ var f=srcs[i].find(function(p){return String(p.productId||p.id||'')===String(id);}); if(f) return f; } }
+    return {};
+  }
+  function enhanceCard(card){
+    if(card.dataset.dkGalleryReady==='1') return;
+    var img=card.querySelector('.product-media img,.product-media-ultra img,.seller-product-image img,img'); if(!img) return;
+    var product=productFromCard(card);
+    var main=img.getAttribute('src')||product.imageUrl||'';
+    var gallery=product.galleryImages||product.gallery||card.getAttribute('data-gallery-images')||card.getAttribute('data-gallery')||'';
+    var images=parseImages(gallery,main); if(images.length<2) return;
+    card.dataset.dkGalleryReady='1';
+    var thumbs=document.createElement('div'); thumbs.className='serica-dk-gallery';
+    images.slice(0,7).forEach(function(url,index){
+      var t=document.createElement('img'); t.src=url; t.alt='تصویر محصول'; if(index===0) t.classList.add('active');
+      function set(){ img.src=url; thumbs.querySelectorAll('img').forEach(function(x){x.classList.remove('active');}); t.classList.add('active'); }
+      t.addEventListener('mouseenter',set); t.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set();}); thumbs.appendChild(t);
+    });
+    var media=card.querySelector('.product-media,.product-media-ultra,.seller-product-image')||img.parentElement||card;
+    if(media.parentElement) media.parentElement.insertBefore(thumbs,media.nextSibling); else card.appendChild(thumbs);
+  }
+  function enhanceDetail(){
+    if(document.querySelector('.serica-dk-detail-gallery')) return;
+    var mainImg=document.querySelector('.product-detail-image img,.detail-product-image img,.product-details-image img,.product-gallery-main img,.main-product-image img'); if(!mainImg) return;
+    var product=window.currentProduct||window.productDetail||window.selectedProduct||{};
+    var images=parseImages(product.galleryImages||product.gallery||document.body.getAttribute('data-gallery-images')||'',mainImg.getAttribute('src'));
+    if(images.length<2) return;
+    var box=document.createElement('div'); box.className='serica-dk-detail-gallery';
+    images.forEach(function(url,index){ var t=document.createElement('img'); t.src=url; if(index===0)t.classList.add('active'); function set(){mainImg.src=url; box.querySelectorAll('img').forEach(function(x){x.classList.remove('active');}); t.classList.add('active');} t.addEventListener('mouseenter',set); t.addEventListener('click',function(e){e.preventDefault();set();}); box.appendChild(t); });
+    var parent=mainImg.closest('.product-detail-image,.detail-product-image,.product-details-image,.product-gallery-main,.main-product-image')||mainImg.parentElement; parent.appendChild(box);
+  }
+  function run(){ document.querySelectorAll('.product-card,.product-card-ultra,.seller-product-card,.seller-real-product').forEach(enhanceCard); enhanceDetail(); }
+  document.addEventListener('DOMContentLoaded',function(){ setTimeout(run,250); setTimeout(run,900); setTimeout(run,1800); var mo=new MutationObserver(function(){setTimeout(run,120);}); mo.observe(document.body,{childList:true,subtree:true}); });
+})();
+
+</script>
+</body></html>

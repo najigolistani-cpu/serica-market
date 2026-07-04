@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sericamarket | پرونده فروشنده در ادمین</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--orange:#ff6b00;--dark:#181818;--line:#eee;--muted:#667085;--bg:#f7f7f8;--green:#059669;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#111}.shell{display:grid;grid-template-columns:285px 1fr;min-height:100vh}.side{background:linear-gradient(180deg,#151515,#282828);color:#fff;padding:22px;position:sticky;top:0;height:100vh;overflow:auto}.side h1{font-size:30px;margin:0 0 4px}.side p{color:#ddd;line-height:1.8}.side a,.side button{display:flex;justify-content:center;align-items:center;width:100%;margin:9px 0;padding:13px;border-radius:15px;text-decoration:none;border:0;background:rgba(255,255,255,.08);color:#fff;font-weight:900;text-align:center;cursor:pointer;font-family:inherit}.side a:hover,.side button:hover,.side .active{background:var(--orange)}.side .menu-title{margin:18px 0 8px;color:#ffbe8a;font-size:12px;font-weight:900}.main{padding:24px;overflow:auto}.section-view{display:none}.section-view.active{display:block}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.title h2{font-size:30px;margin:0}.title p{margin:8px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 8px 26px rgba(0,0,0,.05);margin-bottom:16px}.stat div{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:24px;margin-top:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.info-row{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #f1f1f1}.info-row b{color:#333}.badge{display:inline-flex;padding:7px 12px;border-radius:999px;background:#fff2e8;color:#d35400;font-weight:900}.badge.green{background:#ecfdf5;color:#047857}.badge.red{background:#fff1f2;color:#be123c}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:14px;padding:11px 14px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;background:#eee;color:#111;font-family:inherit}.btn.primary{background:var(--orange);color:#fff}.btn.dark{background:#111;color:#fff}.btn.light{background:#fff;border:1px solid #ddd}.btn.green{background:#ecfdf5;color:#047857}.btn.red{background:#fff1f2;color:#be123c}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:18px}.table{width:100%;border-collapse:collapse;min-width:820px}.table th{background:#fff7f0}.table th,.table td{padding:12px;border-bottom:1px solid #f0f0f0;text-align:right;font-size:13px}.doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.docbox{background:#fffaf5;border:1px dashed #ffb16a;border-radius:18px;padding:14px;line-height:2}.docbox img{width:100%;max-height:220px;object-fit:contain;border-radius:14px;background:#fff;border:1px solid #eee;margin-top:10px}.mini{color:#667085;line-height:1.9;font-size:13px}.empty{padding:18px;text-align:center;color:#667085;border:1px dashed #ddd;border-radius:16px;background:#fbfcff}.seller-submenu{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.seller-submenu button{border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;border-radius:14px;padding:12px;font-weight:900;cursor:pointer}.seller-submenu button.active{background:var(--orange);color:#fff}.print-only{display:none}
+@media print{.side,.top .actions,.seller-submenu,.no-print{display:none!important}.shell{display:block}.main{padding:0}.section-view{display:block!important}.card{box-shadow:none;break-inside:avoid}.print-only{display:block}.table{min-width:0;font-size:11px}}
+@media(max-width:900px){.shell{display:block}.side{height:auto;position:relative}.grid{grid-template-columns:repeat(2,1fr)}.two,.doc-grid{grid-template-columns:1fr}.main{padding:16px}.seller-submenu{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid,.seller-submenu{grid-template-columns:1fr}.info-row{grid-template-columns:1fr}}
+</style>
+<style id="serica-image-zoom-final">
+
+/* ===== sericamarket FINAL Image Display + Hover Zoom Fix ===== */
+.product-media,
+.product-media-ultra,
+.product-card .product-media,
+.product-card-ultra .product-media-ultra,
+.seller-product-image,
+.seller-product-card .seller-product-image,
+.seller-real-product,
+.product-card,
+.product-card-ultra {
+  overflow: hidden !important;
+}
+
+.product-card img,
+.product-card-ultra img,
+.product-media img,
+.product-media-ultra img,
+.seller-product-card img,
+.seller-real-product img,
+.product-image,
+.product-thumb,
+.product-img,
+.card-product-image {
+  width: 100% !important;
+  height: 180px !important;
+  max-height: 180px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #fff !important;
+  padding: 8px !important;
+  display: block !important;
+  transform: scale(1) !important;
+  transition: transform .35s ease, filter .35s ease, box-shadow .35s ease !important;
+  will-change: transform !important;
+}
+
+.product-card:hover img,
+.product-card-ultra:hover img,
+.product-media:hover img,
+.product-media-ultra:hover img,
+.seller-product-card:hover img,
+.seller-real-product:hover img {
+  transform: scale(1.16) !important;
+  filter: saturate(1.06) contrast(1.03) !important;
+}
+
+.product-card:hover,
+.product-card-ultra:hover,
+.seller-product-card:hover,
+.seller-real-product:hover {
+  box-shadow: 0 18px 42px rgba(15, 23, 42, .11) !important;
+}
+
+.product-detail-image img,
+.detail-product-image img,
+.product-details-image img,
+.product-gallery-main img,
+.main-product-image img {
+  width: 100% !important;
+  max-height: 480px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #fff !important;
+  padding: 10px !important;
+  transition: transform .35s ease !important;
+}
+
+.product-detail-image:hover img,
+.detail-product-image:hover img,
+.product-details-image:hover img,
+.product-gallery-main:hover img,
+.main-product-image:hover img {
+  transform: scale(1.08) !important;
+}
+
+@media (max-width: 768px) {
+  .product-card img,
+  .product-card-ultra img,
+  .product-media img,
+  .product-media-ultra img,
+  .seller-product-card img,
+  .seller-real-product img,
+  .product-image,
+  .product-thumb,
+  .product-img,
+  .card-product-image {
+    height: 145px !important;
+    max-height: 145px !important;
+    object-fit: contain !important;
+    padding: 6px !important;
+    transform: none !important;
+  }
+
+  .product-card:hover img,
+  .product-card-ultra:hover img,
+  .product-media:hover img,
+  .product-media-ultra:hover img,
+  .seller-product-card:hover img,
+  .seller-real-product:hover img {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .product-card img,
+  .product-card-ultra img,
+  .product-media img,
+  .product-media-ultra img,
+  .seller-product-card img,
+  .seller-real-product img,
+  .product-image,
+  .product-thumb,
+  .product-img,
+  .card-product-image {
+    height: 132px !important;
+    max-height: 132px !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <h1>sericamarket</h1>
+    <p>پرونده کامل فروشنده، مدارک، محصولات، سفارش‌ها و مالی</p>
+    <a href="admin-dashboard.html" onclick="localStorage.setItem('serica_admin_open_section','adminSellerApplicationsSection')">برگشت به لیست فروشنده‌ها</a>
+    <a href="index.html">خانه سایت</a>
+    <div class="menu-title">منوی پرونده فروشنده</div>
+    <button class="detail-menu active" data-view="overview">هویت و مدارک</button>
+    <button class="detail-menu" data-view="products">محصولات فروشنده</button>
+    <button class="detail-menu" data-view="orders">سفارش‌های فروشنده</button>
+    <button class="detail-menu" data-view="finance">محاسبات مالی</button>
+    <button class="detail-menu" data-view="documents">چاپ مدارک</button>
+    <button type="button" onclick="logoutAdmin()">خروج ادمین</button>
+  </aside>
+  <main class="main">
+    <div id="sellerAdminDetail"></div>
+  </main>
+</div>
+<script src="app.js"></script>
+<script>
+let sellerDetailState={seller:null,products:[],orders:[],sellerId:null};
+
+function logoutAdmin(){localStorage.removeItem("serica_admin");window.location.assign("index.html");return false;}
+function showDetailView(view){
+  document.querySelectorAll('.section-view').forEach(x=>x.classList.remove('active'));
+  document.getElementById('view-'+view)?.classList.add('active');
+  document.querySelectorAll('.detail-menu,.seller-submenu button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function valueOf(obj, keys){
+  for(const k of keys){ if(obj && obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') return obj[k]; }
+  return '';
+}
+function docUrl(s,type){
+  const map={
+    id:['idCardUrl','tazkiraUrl','idImageUrl','documentsUrl','documentUrl','businessLicenseUrl'],
+    license:['businessLicenseUrl','licenseUrl','jawazUrl','permitUrl','documentsUrl'],
+    logo:['logoUrl','storeLogoUrl','sellerLogoUrl'],
+    banner:['bannerUrl','storeBannerUrl']
+  };
+  return valueOf(s,map[type]||[]);
+}
+function renderDocBox(title,url,emptyText){
+  if(!url) return `<div class="docbox"><b>${title}</b><br>${emptyText||'ثبت نشده است.'}</div>`;
+  const isImg=/\.(png|jpg|jpeg|webp|gif)(\?.*)?$/i.test(String(url)) || String(url).includes('postimg') || String(url).includes('googleusercontent');
+  return `<div class="docbox"><b>${title}</b><br><a href="${esc(url)}" target="_blank" rel="noopener">باز کردن فایل/تصویر</a>${isImg?`<img src="${esc(url)}" alt="${esc(title)}">`:''}</div>`;
+}
+function moneyLocal(v){return typeof money==='function'?money(v):(Number(v||0).toLocaleString('fa-IR')+' افغانی');}
+function sellerOrderAmount(o){return Number(o.totalAmount||o.subtotal||o.amount||0);}
+function sellerIncome(o){return Number(o.sellerShare||o.sellerIncome||o.sellerAmount||0) || Math.round(sellerOrderAmount(o)*0.9);}
+function marketIncome(o){return Number(o.marketplaceShare||o.marketplaceIncome||0) || Math.max(0,sellerOrderAmount(o)-sellerIncome(o));}
+
+async function loadSellerAdminDetail(){
+  const root=document.getElementById('sellerAdminDetail');
+  const id=new URLSearchParams(location.search).get('id') || new URLSearchParams(location.search).get('sellerId');
+  sellerDetailState.sellerId=id;
+  if(!id){root.innerHTML='<div class="card">کد فروشنده در آدرس وجود ندارد.</div>';return;}
+  const [sellersRes, ordersRes, productsRes, sellerOrdersRes, sellerProductsRes] = await Promise.all([
+    apiGet('getAdminSellers'),
+    apiGet('getAdminOrders'),
+    apiGet('getProducts'),
+    apiGet('getSellerOrders',{sellerId:id}),
+    apiGet('getSellerProducts',{sellerId:id})
+  ]);
+  const sellers=safeList(sellersRes);
+  const allOrders=safeList(ordersRes);
+  const allProducts=safeList(productsRes);
+  const directOrders=safeList(sellerOrdersRes);
+  const directProducts=safeList(sellerProductsRes);
+  const s=sellers.find(x=>String(x.sellerId)===String(id)) || {};
+  if(!s.sellerId && !directProducts.length && !directOrders.length){root.innerHTML='<div class="card">فروشنده پیدا نشد.</div>';return;}
+  const products=(directProducts.length?directProducts:allProducts.filter(p=>String(p.sellerId)===String(id)));
+  const orders=(directOrders.length?directOrders:allOrders.filter(o=>String(o.sellerId)===String(id) || String(o.sellerIds||'').includes(String(id))));
+  sellerDetailState={seller:s,products,orders,sellerId:id};
+  renderSellerDetail();
+}
+function renderSellerDetail(){
+  const root=document.getElementById('sellerAdminDetail');
+  const {seller:s,products,orders,sellerId}=sellerDetailState;
+  const total=orders.reduce((a,b)=>a+sellerOrderAmount(b),0);
+  const sellerShare=orders.reduce((a,b)=>a+sellerIncome(b),0);
+  const siteShare=orders.reduce((a,b)=>a+marketIncome(b),0);
+  const sid=String(sellerId).replaceAll("'","\\'");
+  const status=esc(s.statusFa||s.status||'در انتظار');
+  const docId=docUrl(s,'id'), docLicense=docUrl(s,'license'), logo=docUrl(s,'logo'), banner=docUrl(s,'banner');
+  root.innerHTML=`
+  <div class="top">
+    <div class="title"><h2>${esc(s.storeName||'فروشنده')}</h2><p>مالک: ${esc(s.ownerName||'-')} · وضعیت: <span class="badge">${status}</span></p></div>
+    <div class="actions no-print">
+      <button class="btn primary" onclick="changeSellerStatus('${sid}','فعال').then(()=>location.reload())">تأیید/فعال‌سازی</button>
+      <button class="btn" onclick="changeSellerStatus('${sid}','در انتظار').then(()=>location.reload())">در انتظار</button>
+      <button class="btn dark" onclick="changeSellerStatus('${sid}','غیرفعال').then(()=>location.reload())">غیرفعال</button>
+      <button class="btn light" onclick="window.print()">چاپ پرونده</button>
+      <a class="btn green" href="seller-dashboard.html?sellerId=${encodeURIComponent(sellerId)}">داشبورد فروشنده</a>
+    </div>
+  </div>
+  <div class="seller-submenu no-print">
+    <button class="active" data-view="overview" onclick="showDetailView('overview')">هویت و مدارک</button>
+    <button data-view="products" onclick="showDetailView('products')">محصولات</button>
+    <button data-view="orders" onclick="showDetailView('orders')">سفارش‌ها</button>
+    <button data-view="finance" onclick="showDetailView('finance')">مالی</button>
+  </div>
+  <div class="grid">
+    <div class="card stat"><div>کل فروش</div><strong>${moneyLocal(total)}</strong></div>
+    <div class="card stat"><div>سهم فروشنده</div><strong>${moneyLocal(sellerShare)}</strong></div>
+    <div class="card stat"><div>سهم sericamarket</div><strong>${moneyLocal(siteShare)}</strong></div>
+    <div class="card stat"><div>محصولات / سفارش‌ها</div><strong>${products.length} / ${orders.length}</strong></div>
+  </div>
+  <section id="view-overview" class="section-view active">
+    <div class="two">
+      <section class="card"><h3>هویت و اطلاعات فروشگاه</h3>
+        ${[['کد فروشنده',sellerId],['مالک',s.ownerName],['نام فروشگاه',s.storeName],['شماره تماس',s.phone],['ایمیل',s.email],['شهر',s.city],['آدرس',s.address],['شماره تذکره',s.idNumber||s.tazkiraNumber],['تمرکز محصولات',s.categoryFocus],['تاریخ ثبت',s.joinedAt||s.createdAt],['تاریخ تایید',s.approvedAt]].map(r=>`<div class="info-row"><b>${r[0]}</b><span>${esc(r[1]||'-')}</span></div>`).join('')}
+      </section>
+      <section class="card"><h3>مدارک فروشنده</h3>
+        <div class="doc-grid">${renderDocBox('تصویر تذکره / مدرک هویتی',docId,'مدرک هویتی ثبت نشده است.')}${renderDocBox('جواز / مدارک فروشگاه',docLicense,'جواز فروشگاه ثبت نشده است.')}${renderDocBox('لوگوی فروشگاه',logo,'لوگو ثبت نشده است.')}${renderDocBox('بنر فروشگاه',banner,'بنر ثبت نشده است.')}</div>
+        <p class="mini">چک‌لیست بررسی: شماره تماس، مدرک هویت، جواز/آدرس، نوع محصولات و اعتبار فروشنده قبل از تایید کنترل شود.</p>
+      </section>
+    </div>
+  </section>
+  <section id="view-products" class="section-view">${renderProductsSection(products)}</section>
+  <section id="view-orders" class="section-view">${renderOrdersSection(orders)}</section>
+  <section id="view-finance" class="section-view">${renderFinanceSection(orders)}</section>
+  <section id="view-documents" class="section-view"><section class="card"><h3>نسخه چاپ مدارک فروشنده</h3><div class="doc-grid">${renderDocBox('تصویر تذکره / مدرک هویتی',docId)}${renderDocBox('جواز / مدارک فروشگاه',docLicense)}${renderDocBox('لوگوی فروشگاه',logo)}${renderDocBox('بنر فروشگاه',banner)}</div><button class="btn primary no-print" onclick="window.print()">چاپ مدارک</button></section></section>`;
+}
+function renderProductsSection(products){
+  return `<section class="card"><h3>محصولات همین فروشنده</h3><p class="mini">با کلیک روی هر محصول، صفحه محصول باز می‌شود. جستجو فقط در محصولات همین فروشنده است.</p><input id="sellerProductsSearch" placeholder="جستجو در محصولات فروشنده" style="width:100%;border:1px solid #eee;border-radius:14px;padding:12px;margin:10px 0"><div id="sellerProductsTable" class="table-wrap"></div></section>`;
+}
+function renderOrdersSection(orders){
+  return `<section class="card"><h3>سفارش‌های همین فروشنده</h3><div class="table-wrap"><table class="table"><thead><tr><th>کد سفارش</th><th>مشتری</th><th>محصول</th><th>مبلغ</th><th>وضعیت</th><th>رهگیری</th><th>تاریخ</th></tr></thead><tbody>${orders.length?orders.map(o=>`<tr><td>${esc(o.orderId)}</td><td>${esc(o.customerName||'-')}</td><td>${esc(o.productName||'-')}</td><td>${moneyLocal(sellerOrderAmount(o))}</td><td>${esc(o.orderStatusFa||o.orderStatus||o.itemStatus||'-')}</td><td>${esc(o.trackingCode||'-')}</td><td>${esc(o.createdAt||'-')}</td></tr>`).join(''):'<tr><td colspan="7">هنوز سفارشی برای این فروشنده نیست.</td></tr>'}</tbody></table></div></section>`;
+}
+function renderFinanceSection(orders){
+  const total=orders.reduce((a,b)=>a+sellerOrderAmount(b),0), sellerShare=orders.reduce((a,b)=>a+sellerIncome(b),0), siteShare=orders.reduce((a,b)=>a+marketIncome(b),0);
+  return `<section class="card"><h3>محاسبات مالی همین فروشنده</h3><div class="grid"><div class="card stat"><div>کل فروش</div><strong>${moneyLocal(total)}</strong></div><div class="card stat"><div>سهم فروشنده</div><strong>${moneyLocal(sellerShare)}</strong></div><div class="card stat"><div>سهم sericamarket</div><strong>${moneyLocal(siteShare)}</strong></div><div class="card stat"><div>تعداد سفارش</div><strong>${orders.length}</strong></div></div><div class="table-wrap"><table class="table"><thead><tr><th>کد سفارش</th><th>کل مبلغ</th><th>سهم فروشنده</th><th>سهم sericamarket</th><th>تاریخ</th></tr></thead><tbody>${orders.length?orders.map(o=>`<tr><td>${esc(o.orderId)}</td><td>${moneyLocal(sellerOrderAmount(o))}</td><td>${moneyLocal(sellerIncome(o))}</td><td>${moneyLocal(marketIncome(o))}</td><td>${esc(o.createdAt||'-')}</td></tr>`).join(''):'<tr><td colspan="5">داده مالی ثبت نشده است.</td></tr>'}</tbody></table></div></section>`;
+}
+function renderSellerProductsTable(list){
+  const el=document.getElementById('sellerProductsTable');
+  if(!el) return;
+  if(!list.length){el.innerHTML='<div class="empty">محصولی برای این فروشنده ثبت نشده است.</div>';return;}
+  el.innerHTML=`<table class="table"><thead><tr><th>تصویر</th><th>نام محصول</th><th>دسته</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>${list.map(p=>`<tr><td><img src="${esc(p.imageUrl||'https://via.placeholder.com/70?text=SM')}" style="width:54px;height:54px;object-fit:cover;border-radius:12px"></td><td><b>${esc(p.name||'-')}</b><br><small>${esc(p.productId||'')}</small></td><td>${esc(p.category||'-')}</td><td>${moneyLocal(p.discountPrice||p.price||0)}</td><td>${esc(p.stock||0)}</td><td>${esc(p.statusFa||p.status||'-')}</td><td><a class="btn light" href="product-details.html?id=${encodeURIComponent(p.productId||p.id||'')}">مشاهده</a></td></tr>`).join('')}</tbody></table>`;
+}
+document.addEventListener('DOMContentLoaded',async function(){
+  await loadSellerAdminDetail();
+  renderSellerProductsTable(sellerDetailState.products);
+  document.getElementById('sellerProductsSearch')?.addEventListener('input',function(){
+    const q=normalizeFa(this.value||'');
+    renderSellerProductsTable(sellerDetailState.products.filter(p=>normalizeFa([p.name,p.category,p.sku,p.tags].join(' ')).includes(q)));
+  });
+  document.querySelectorAll('.detail-menu').forEach(btn=>btn.addEventListener('click',()=>showDetailView(btn.dataset.view)));
+});
+document.addEventListener('click', function(e){
+  var el = e.target.closest && e.target.closest('a');
+  if(!el) return;
+  var href = el.getAttribute('href') || '';
+  if(/\.(js|css|gs|txt)(#.*)?$/i.test(href)){
+    e.preventDefault();
+    alert('این لینک به فایل کد خام می‌رود و برای کاربر فعال نیست.');
+  }
+});
+</script>
+</body>
+</html>

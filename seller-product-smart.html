@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثبت محصول فروشنده | sericamarket</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="product-library-data.js"></script>
+  <script src="app.js"></script>
+
+<script>
+(function(){
+  const XLSX_TEMPLATE_BASE64 = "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";
+  const CSV_TEMPLATE_TEXT = `﻿name,category,price,stock,brand,sku,imageUrl,manufacturer,country,weight,color,barcode,discountPrice,description
+شامپو کلیر 400ml,بهداشت و آرایشی,250,12,Clear,CLR-400,https://example.com/image.jpg,Unilever,ترکیه,400ml,آبی,869000000001,230,شامپو مناسب مصرف روزانه
+برنج باسمتی 5kg,مواد غذایی,1200,8,Shahi,SH-RICE-5KG,https://example.com/rice.jpg,Shahi Foods,پاکستان,5kg,سفید,896000000002,,برنج باسمتی معطر
+`;
+  function b64ToBlob(base64, mime){
+    const byteChars = atob(base64);
+    const byteNumbers = new Array(byteChars.length);
+    for (let i=0;i<byteChars.length;i++) byteNumbers[i]=byteChars.charCodeAt(i);
+    return new Blob([new Uint8Array(byteNumbers)], {type:mime});
+  }
+  function downloadBlob(blob, filename){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 500);
+  }
+  window.downloadsericamarketSampleExcel = function(){
+    downloadBlob(b64ToBlob(XLSX_TEMPLATE_BASE64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'), 'serica_product_import_template.xlsx');
+  };
+  window.downloadsericamarketSampleCsv = function(){
+    downloadBlob(new Blob(['﻿'+CSV_TEMPLATE_TEXT], {type:'text/csv;charset=utf-8'}), 'product-import-template.csv');
+  };
+})();
+</script>
+
+</head>
+<body class="seller-dashboard-page seller-smart-page seller-clean-page">
+<header class="serica-clean-header serica-unified-header">
+  <div class="serica-clean-header-inner">
+    <div class="serica-clean-brand">
+      <div class="serica-clean-logo" aria-label="sericamarket logo">S</div>
+      <div class="serica-brand-text"><strong>sericamarket</strong><span>بازار دیجیتال جاده ابریشم</span></div>
+    </div>
+    <nav class="serica-clean-actions">
+      <a href="seller-dashboard.html">داشبورد</a>
+      <a href="seller-product-import.html">ورود گروهی اکسل</a>
+      <a href="seller-partnership.html">همکاری و درصدها</a>
+      <a href="index.html">خانه</a>
+    </nav>
+  </div>
+</header>
+
+
+<main class="seller-clean-shell">
+  <section class="seller-clean-hero">
+    <div>
+      <p class="eyebrow">ثبت محصول فروشنده</p>
+      <h1>ثبت محصول ساده، سریع و حرفه‌ای</h1>
+      <p>برای فروشنده تازه‌کار فقط فرم سریع کافی است. ابزارهای حرفه‌ای مثل کتابخانه محصولات، مشخصات پیشرفته و بارکد پایین‌تر و اختیاری هستند.</p>
+    </div>
+    <div class="seller-clean-hero-actions">
+      <a class="btn-secondary" href="seller-product-import.html">ورود گروهی محصولات</a>
+      <button class="btn-primary" type="button" id="quickSaveBtn">ثبت سریع</button>
+    </div>
+  </section>
+
+  <section class="clean-product-grid">
+    <article class="clean-card clean-main-card">
+      <div class="clean-card-head"><div><h2>ثبت سریع محصول</h2><p>برای شروع فقط این چند مورد را وارد کن. بعداً می‌توانی جزئیات بیشتر اضافه کنی.</p></div><span class="clean-badge">مناسب تازه‌کار</span></div>
+      <form id="quickProductForm" class="clean-form-grid">
+        <label>نام محصول <input id="quickName" required placeholder="مثلاً شامپو کلیر ۴۰۰ml"></label>
+        <label>دسته‌بندی <input id="quickCategory" required placeholder="مثلاً بهداشت و آرایشی"></label>
+        <label>برند <input id="quickBrand" placeholder="مثلاً Clear"></label>
+        <label>شرکت تولیدکننده <input id="quickManufacturer" placeholder="مثلاً Unilever"></label>
+        <label>قیمت اصلی <input id="quickPrice" type="number" min="0" required placeholder="مثلاً 250"></label>
+        <label>قیمت تخفیفی <input id="quickDiscountPrice" type="number" min="0" placeholder="اختیاری، مثلاً 230"></label>
+        <label>موجودی <input id="quickStock" type="number" min="0" required placeholder="مثلاً 12"></label>
+        <label>وزن / حجم <input id="quickWeight" placeholder="مثلاً 400ml یا 1kg"></label>
+        <label>رنگ <input id="quickColor" placeholder="اختیاری، مثلاً آبی"></label>
+        <label>بسته‌بندی <input id="quickPackaging" placeholder="مثلاً بطری، جعبه، بسته"></label>
+        <label class="span-2">بارکد / SKU <input id="quickSku" placeholder="بارکد یا کد داخلی محصول"></label>
+        <label class="span-2">لینک تصویر اصلی <input id="quickImage" placeholder="https://..."></label>
+        <label class="span-2">توضیح کوتاه <textarea id="quickDescription" rows="3" placeholder="توضیح کوتاه و قابل فهم برای مشتری"></textarea></label>
+        <div class="clean-form-actions span-2"><button class="btn-primary" type="button" id="quickSaveBtn2">ثبت محصول</button><button class="btn-secondary" type="reset">پاک کردن فرم</button><div id="quickProductMsg" class="msg"></div></div>
+      </form>
+
+    </article>
+
+    <article class="clean-card clean-import-card">
+      <div class="clean-card-head"><div><h2>ورود گروهی محصولات</h2><p>برای فروشنده‌ای که چندین محصول دارد؛ فایل اکسل نمونه را پر کن و یکجا وارد کن.</p></div><span class="clean-badge soft">Excel</span></div>
+      <div class="clean-import-box">
+        <a class="btn-primary" href="seller-product-import.html">رفتن به صفحه ورود گروهی</a>
+        <button class="btn-secondary" type="button" onclick="downloadsericamarketSampleExcel()">دانلود نمونه Excel واقعی</button>
+        <button class="btn-secondary" type="button" onclick="downloadsericamarketSampleCsv()">دانلود نمونه CSV</button>
+      </div>
+      <ul class="clean-help-list"><li>ستون‌های ضروری: نام، دسته‌بندی، قیمت، موجودی</li><li>قبل از ثبت، خطاها در پیش‌نمایش نشان داده می‌شوند.</li><li>برای تازه‌کارها، ثبت سریع ساده‌تر است.</li></ul>
+    </article>
+  </section>
+
+  <section class="clean-card clean-advanced-card">
+    <button class="clean-advanced-toggle" type="button" id="advancedToggle">ابزار حرفه‌ای فروشنده ▼</button>
+    <div class="clean-advanced-body" id="advancedBody" hidden>
+      <div class="clean-advanced-intro"><div><h2>کتابخانه محصول و مشخصات بیشتر</h2><p>این بخش اختیاری است. اگر محصول آماده را انتخاب کنی، اطلاعات اصلی خودکار در فرم سریع پر می‌شود.</p></div><select id="smartCategoryFilter"><option value="">همه دسته‌ها</option></select></div>
+      <div class="smart-search-grid clean-search-grid"><label class="smart-search-input"><span>جستجوی نام، برند یا تگ</span><input id="smartLibrarySearch" type="search" placeholder="مثلاً: شامپو، برنج، پاوربانک، روسری..."></label><button class="btn-secondary" type="button" id="clearLibraryChoiceBtn">پاک‌کردن انتخاب</button></div>
+      <div id="smartLibraryResults" class="smart-library-results clean-library-results"></div>
+      <details class="clean-details-box"><summary>مشخصات بیشتر و جدول جزئیات محصول</summary><div class="clean-form-grid details-form-grid"><label>کشور سازنده <input id="smartCountry" placeholder="مثلاً ترکیه"></label><label>مدل / سری <input id="smartModel" placeholder="اختیاری"></label><label>سایز <input id="smartSize" placeholder="اختیاری"></label><label>گارانتی <input id="smartWarranty" placeholder="اختیاری"></label><label>تصاویر بیشتر <input id="smartGalleryImages" placeholder="لینک‌ها با کاما جدا شوند"></label><label>تگ‌ها <input id="smartTags" placeholder="مثلاً شامپو، بهداشت، مو"></label><label class="span-2">توضیح کامل <textarea id="smartFullDescription" rows="3" placeholder="جزئیات بیشتر برای صفحه محصول"></textarea></label></div></details>
+
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const $ = (id)=>document.getElementById(id);
+  const library = Array.isArray(window.SERICA_PRODUCT_LIBRARY) ? window.SERICA_PRODUCT_LIBRARY : (Array.isArray(window.PRODUCT_LIBRARY) ? window.PRODUCT_LIBRARY : []);
+  const msg = $('quickProductMsg'), categoryFilter = $('smartCategoryFilter'), searchInput = $('smartLibrarySearch'), resultsBox = $('smartLibraryResults');
+  function setMsg(text, ok){ if(!msg) return; msg.textContent=text||''; msg.className='msg'+(ok?' ok':''); }
+  function norm(v){ return String(v||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').trim(); }
+  function esc(v){ return String(v||'').replace(/[&<>"']/g, s=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s])); }
+  function fillCategories(){ if(!categoryFilter) return; const cats=[...new Set(library.map(x=>x.category).filter(Boolean))].sort(); categoryFilter.innerHTML='<option value="">همه دسته‌ها</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join(''); }
+  function renderLibrary(){ if(!resultsBox) return; const q=norm(searchInput && searchInput.value); const cat=categoryFilter && categoryFilter.value; let items=library.filter(item=>{ const hay=norm([item.name,item.nameEn,item.brand,item.category,item.tags,item.weight,item.country].join(' ')); return (!q || hay.includes(q)) && (!cat || item.category===cat); }).slice(0,12); if(!items.length){ resultsBox.innerHTML='<div class="smart-empty">موردی پیدا نشد.</div>'; return; } resultsBox.innerHTML=items.map((item,idx)=>`<button type="button" class="smart-library-item" data-i="${idx}"><span><strong>${esc(item.name)}</strong><small>${esc(item.brand||'')}${item.weight?' | '+esc(item.weight):''}<br>${esc(item.category||'')}</small></span><em>انتخاب</em></button>`).join(''); resultsBox.querySelectorAll('.smart-library-item').forEach((btn,i)=>btn.addEventListener('click',()=>applyLibrary(items[i]))); }
+  function applyLibrary(item){
+    $('quickName').value=item.name||'';
+    $('quickCategory').value=item.category||'';
+    $('quickDescription').value=item.description||'';
+    $('quickImage').value=item.imageUrl||'';
+    if($('quickBrand')) $('quickBrand').value=item.brand||'';
+    if($('quickManufacturer')) $('quickManufacturer').value=item.manufacturer||'';
+    if($('quickWeight')) $('quickWeight').value=item.weight||'';
+    if($('quickColor')) $('quickColor').value=item.color||'';
+    if($('quickPackaging')) $('quickPackaging').value=item.packaging||'';
+    if($('quickSku')) $('quickSku').value=item.barcode||item.sku||'';
+    if($('smartCountry')) $('smartCountry').value=item.country||'';
+    if($('smartModel')) $('smartModel').value=item.model||'';
+    if($('smartTags')) $('smartTags').value=item.tags||'';
+    setMsg('اطلاعات محصول از کتابخانه پر شد. قیمت، قیمت تخفیفی و موجودی را تکمیل کن.', true);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  
+  function rowFromForm(){ return {
+    name:$('quickName').value.trim(),
+    category:$('quickCategory').value.trim(),
+    price:$('quickPrice').value,
+    discountPrice:$('quickDiscountPrice') ? $('quickDiscountPrice').value : '',
+    stock:$('quickStock').value,
+    imageUrl:$('quickImage').value.trim(),
+    description:$('quickDescription').value.trim(),
+    brand:$('quickBrand') ? $('quickBrand').value.trim() : '',
+    manufacturer:$('quickManufacturer') ? $('quickManufacturer').value.trim() : '',
+    country:$('smartCountry') ? $('smartCountry').value.trim() : '',
+    weight:$('quickWeight') ? $('quickWeight').value.trim() : '',
+    color:$('quickColor') ? $('quickColor').value.trim() : '',
+    packaging:$('quickPackaging') ? $('quickPackaging').value.trim() : '',
+    sku:$('quickSku') ? $('quickSku').value.trim() : '',
+    galleryImages:$('smartGalleryImages') ? $('smartGalleryImages').value.trim() : '',
+    tags:$('smartTags') ? $('smartTags').value.trim() : '',
+    fullDescription:$('smartFullDescription') ? $('smartFullDescription').value.trim() : ''
+  }; }
+  async function saveQuick(){ const row=rowFromForm(); if(!row.name || !row.category || !row.price || !row.stock){ setMsg('نام، دسته‌بندی، قیمت و موجودی ضروری است.'); return; } const seller=(typeof getSellerSession==='function') ? getSellerSession() : null; if(!seller || !seller.sellerId){ setMsg('اول با حساب فروشنده وارد شو.'); return; } const payload={ action:'saveProduct', sellerId:seller.sellerId, sellerName:seller.storeName||seller.sellerName||'', ...row }; try{ const res=(typeof apiPost==='function') ? await apiPost(payload) : {success:false,message:'اتصال API در app.js فعال نیست.'}; if(res && res.success){ setMsg('محصول با موفقیت ثبت شد.', true); if(typeof showToast==='function') showToast('محصول ثبت شد'); } else setMsg((res&&res.message)||'ثبت محصول انجام نشد.'); }catch(e){ setMsg('ثبت محصول با خطا مواجه شد.'); } }
+  $('advancedToggle').addEventListener('click',()=>{ const b=$('advancedBody'); b.hidden=!b.hidden; $('advancedToggle').textContent=b.hidden?'ابزار حرفه‌ای فروشنده ▼':'ابزار حرفه‌ای فروشنده ▲'; });
+  $('quickSaveBtn').addEventListener('click', saveQuick); $('quickSaveBtn2').addEventListener('click', saveQuick);
+  if(searchInput) searchInput.addEventListener('input', renderLibrary); if(categoryFilter) categoryFilter.addEventListener('change', renderLibrary); if($('clearLibraryChoiceBtn')) $('clearLibraryChoiceBtn').addEventListener('click',()=>{ if(searchInput) searchInput.value=''; if(categoryFilter) categoryFilter.value=''; renderLibrary(); });
+  fillCategories(); renderLibrary();
+})();
+</script>
+</body>
+</html>

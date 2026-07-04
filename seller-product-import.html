@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود گروهی محصولات | sericamarket</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+
+<script>
+(function(){
+  const XLSX_TEMPLATE_BASE64 = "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";
+  const CSV_TEMPLATE_TEXT = `﻿name,category,price,stock,brand,sku,imageUrl,manufacturer,country,weight,color,barcode,discountPrice,description
+شامپو کلیر 400ml,بهداشت و آرایشی,250,12,Clear,CLR-400,https://example.com/image.jpg,Unilever,ترکیه,400ml,آبی,869000000001,230,شامپو مناسب مصرف روزانه
+برنج باسمتی 5kg,مواد غذایی,1200,8,Shahi,SH-RICE-5KG,https://example.com/rice.jpg,Shahi Foods,پاکستان,5kg,سفید,896000000002,,برنج باسمتی معطر
+`;
+  function b64ToBlob(base64, mime){
+    const byteChars = atob(base64);
+    const byteNumbers = new Array(byteChars.length);
+    for (let i=0;i<byteChars.length;i++) byteNumbers[i]=byteChars.charCodeAt(i);
+    return new Blob([new Uint8Array(byteNumbers)], {type:mime});
+  }
+  function downloadBlob(blob, filename){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 500);
+  }
+  window.downloadsericamarketSampleExcel = function(){
+    downloadBlob(b64ToBlob(XLSX_TEMPLATE_BASE64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'), 'serica_product_import_template.xlsx');
+  };
+  window.downloadsericamarketSampleCsv = function(){
+    downloadBlob(new Blob(['﻿'+CSV_TEMPLATE_TEXT], {type:'text/csv;charset=utf-8'}), 'product-import-template.csv');
+  };
+})();
+</script>
+
+</head>
+<body class="seller-dashboard-page seller-import-page">
+<header class="serica-clean-header serica-unified-header">
+  <div class="serica-clean-header-inner">
+    <div class="serica-clean-brand">
+      <div class="serica-clean-logo" aria-label="sericamarket logo">S</div>
+      <div class="serica-brand-text"><strong>sericamarket</strong><span>بازار دیجیتال جاده ابریشم</span></div>
+    </div>
+    <nav class="serica-clean-actions">
+      <a href="seller-dashboard.html">داشبورد</a>
+      <a href="seller-product-smart.html">ثبت تکی محصول</a>
+      <a href="seller-partnership.html">همکاری و درصدها</a>
+      <a href="index.html">خانه</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container seller-pro-shell import-shell">
+  <section class="seller-pro-hero card import-hero">
+    <div>
+      <p class="eyebrow">ورود گروهی محصولات</p>
+      <h1>آپلود محصولات با فایل اکسل یا CSV</h1>
+      <p>برای فروشنده‌هایی که تعداد محصول زیاد دارند. فایل نمونه را دانلود کن، اطلاعات را کامل کن و قبل از ثبت نهایی پیش‌نمایش بگیر.</p>
+    </div>
+    <div class="seller-pro-hero-actions">
+      <button class="btn-secondary" type="button" onclick="downloadsericamarketSampleExcel()">دانلود نمونه Excel واقعی</button>
+      <button class="btn-secondary" type="button" onclick="downloadsericamarketSampleCsv()">دانلود نمونه CSV</button>
+      <a class="btn-secondary" href="seller-product-smart.html">ثبت تکی محصول</a>
+      <button class="btn-primary" type="button" id="importSaveBtn">ثبت گروهی</button>
+    </div>
+  </section>
+
+  <section class="seller-overview-grid import-grid-top">
+    <div class="card seller-focus-card">
+      <div class="panel-head compact"><div><h3>راهنمای فایل</h3><span>فقط ستون‌های لازم را مطابق نمونه پر کن</span></div></div>
+      <ul class="import-help-list">
+        <li>ستون‌های ضروری: <strong>name</strong>، <strong>category</strong>، <strong>price</strong>، <strong>stock</strong></li><li>دسته‌های پیشنهادی: مواد غذایی، بهداشت و آرایشی، خانه و آشپزخانه، پوشاک، دیجیتال، کودک و نوزاد، ابزار و یراق</li>
+        <li>ستون‌های مفید: brand، manufacturer، country، weight، color، barcode، imageUrl</li>
+        <li>برای چند تصویر، لینک‌ها را با کاما جدا کن.</li>
+        <li>برای CSV از UTF-8 استفاده کن تا فارسی خراب نشود.</li>
+      </ul>
+    </div>
+    <div class="card seller-focus-card">
+      <div class="panel-head compact"><div><h3>آپلود فایل</h3><span>فایل Excel یا CSV را انتخاب کن</span></div></div>
+      <div class="import-upload-box">
+        <input id="bulkFileInput" type="file" accept=".xlsx,.xls,.csv">
+        <button class="btn-secondary" type="button" id="parseBulkBtn">خواندن فایل</button>
+        <div id="bulkImportMsg" class="msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seller-top-stats import-stats" id="importStats"></section>
+
+  <section class="card import-preview-card">
+    <div class="panel-head compact"><div><h3>پیش‌نمایش محصولات</h3><span>قبل از ثبت نهایی خطاها را ببین و داده‌ها را بررسی کن</span></div></div>
+    <div id="bulkPreviewTable"></div>
+  </section>
+</main>
+<script>
+(function(){
+  const fileInput=document.getElementById('bulkFileInput');
+  const parseBtn=document.getElementById('parseBulkBtn');
+  const saveBtn=document.getElementById('importSaveBtn');
+  const msg=document.getElementById('bulkImportMsg');
+  const preview=document.getElementById('bulkPreviewTable');
+  const stats=document.getElementById('importStats');
+  let parsedRows=[];
+
+  function setMsg(text, ok=false){ msg.textContent=text||''; msg.className='msg'+(ok?' ok':''); }
+  function statCard(title, value, sub=''){ return `<article class="stat"><strong>${value}</strong><span>${title}</span><small>${sub}</small></article>`; }
+  function normalizeRow(r){
+    return {
+      name: String(r.name||r.Name||r['نام محصول']||'').trim(),
+      category: String(r.category||r.Category||r['دسته‌بندی']||'').trim(),
+      price: String(r.price||r.Price||r['قیمت']||'').trim(),
+      stock: String(r.stock||r.Stock||r['موجودی']||'').trim(),
+      brand: String(r.brand||r.Brand||r['برند']||'').trim(),
+      manufacturer: String(r.manufacturer||r.Manufacturer||r['شرکت تولیدکننده']||'').trim(),
+      country: String(r.country||r.Country||r['کشور سازنده']||'').trim(),
+      weight: String(r.weight||r.Weight||r['وزن/حجم']||'').trim(),
+      color: String(r.color||r.Color||r['رنگ']||'').trim(),
+      barcode: String(r.barcode||r.Barcode||r['بارکد']||'').trim(),
+      imageUrl: String(r.imageUrl||r.ImageUrl||r['لینک تصویر']||'').trim(),
+      discountPrice: String(r.discountPrice||r.DiscountPrice||r['قیمت تخفیف']||'').trim(),
+      description: String(r.description||r.Description||r['توضیح']||'').trim(),
+    };
+  }
+  const allowedCategories = ['مواد غذایی','بهداشت و آرایشی','خانه و آشپزخانه','پوشاک','دیجیتال','کودک و نوزاد','ابزار و یراق'];
+  function validateRow(r){
+    const errors=[];
+    const priceNum = Number(r.price);
+    const stockNum = Number(r.stock);
+    if(!r.name) errors.push('نام محصول خالی است');
+    if(!r.category) errors.push('دسته‌بندی خالی است');
+    else if(!allowedCategories.includes(r.category)) errors.push('دسته‌بندی نامعتبر');
+    if(!r.price || isNaN(priceNum) || priceNum <= 0) errors.push('قیمت نامعتبر');
+    if(r.discountPrice && (isNaN(Number(r.discountPrice)) || Number(r.discountPrice) < 0)) errors.push('قیمت تخفیف نامعتبر');
+    if(!r.stock && r.stock !== '0') errors.push('موجودی خالی است');
+    else if(isNaN(stockNum) || stockNum < 0) errors.push('موجودی نامعتبر');
+    if(r.imageUrl && !/^https?:\/\//i.test(r.imageUrl)) errors.push('لینک تصویر باید با http شروع شود');
+    return errors;
+  }
+  function render(){
+    const valid=parsedRows.filter(x=>x.errors.length===0).length;
+    const invalid=parsedRows.length-valid;
+    stats.innerHTML=[
+      statCard('کل ردیف‌ها', parsedRows.length, 'تعداد کل موارد خوانده‌شده'),
+      statCard('آماده ثبت', valid, 'ردیف‌های بدون خطا'),
+      statCard('دارای خطا', invalid, 'قبل از ثبت اصلاح شوند'),
+      statCard('وضعیت', parsedRows.length? 'آماده بررسی':'بدون فایل', parsedRows.length? 'پیش‌نمایش ساخته شد':'هنوز فایلی خوانده نشده')
+    ].join('');
+    if(!parsedRows.length){ preview.innerHTML='<div class="empty-state">هنوز فایلی بارگذاری نشده است.</div>'; return; }
+    const rows=parsedRows.map((r,i)=>`<tr>
+      <td>${i+1}</td>
+      <td>${r.name||'-'}</td>
+      <td>${r.category||'-'}</td>
+      <td>${r.brand||'-'}</td>
+      <td>${r.price||'-'}</td>
+      <td>${r.stock||'-'}</td>
+      <td>${r.errors.length? `<span class="status-pill status-warn">${r.errors.join('، ')}</span>`:'<span class="status-pill chip-success">آماده</span>'}</td>
+    </tr>`).join('');
+    preview.innerHTML=`<div class="table-wrap-scroll"><table class="table"><thead><tr><th>#</th><th>نام</th><th>دسته</th><th>برند</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  function parseWorkbook(wb){
+    const sheet=wb.Sheets[wb.SheetNames[0]];
+    const json=XLSX.utils.sheet_to_json(sheet,{defval:''});
+    const required=['name','category','price','stock'];
+    const headers = json[0] ? Object.keys(json[0]).map(x=>String(x).trim()) : [];
+    const missing = required.filter(h=>!headers.includes(h));
+    if(missing.length){ setMsg('ستون‌های ضروری در فایل نیست: '+missing.join(', ')); parsedRows=[]; render(); return; }
+    parsedRows=json.map(normalizeRow).map(r=> ({...r, errors: validateRow(r)}));
+    render();
+    setMsg(`فایل خوانده شد. ${parsedRows.length} ردیف شناسایی شد.`, true);
+  }
+  parseBtn.addEventListener('click', ()=>{
+    const file=fileInput.files && fileInput.files[0];
+    if(!file){ setMsg('اول فایل Excel یا CSV را انتخاب کن.'); return; }
+    const reader=new FileReader();
+    reader.onload=(e)=>{
+      try{
+        const data=e.target.result;
+        const wb=XLSX.read(data,{type:'array'});
+        parseWorkbook(wb);
+      }catch(err){ setMsg('خواندن فایل موفق نشد. قالب فایل را بررسی کن.'); }
+    };
+    reader.readAsArrayBuffer(file);
+  });
+  saveBtn.addEventListener('click', async ()=>{
+    if(!parsedRows.length){ setMsg('اول فایل را بخوان و پیش‌نمایش را ببین.'); return; }
+    const seller = (typeof getSellerSession === 'function') ? getSellerSession() : null;
+    if(!seller || !seller.sellerId){ setMsg('اول با حساب فروشنده وارد شو.'); return; }
+    const validRows=parsedRows.filter(x=>x.errors.length===0);
+    if(!validRows.length){ setMsg('هیچ ردیف سالمی برای ثبت وجود ندارد.'); return; }
+    saveBtn.disabled = true;
+    const oldText = saveBtn.textContent;
+    saveBtn.textContent = 'در حال ثبت...';
+    try {
+      const payload = {
+        action: 'importSellerProducts',
+        sellerId: seller.sellerId,
+        sellerName: seller.storeName || seller.sellerName || '',
+        rows: validRows
+      };
+      const res = (typeof apiPost === 'function') ? await apiPost(payload) : { success:false, message:'اتصال API در app.js فعال نیست.' };
+      if(!res || !res.success){
+        setMsg((res && res.message) || 'ثبت گروهی انجام نشد.');
+        if (typeof showToast === 'function') showToast((res && res.message) || 'ثبت گروهی انجام نشد.', 'error');
+        return;
+      }
+      const skipped = Number(res.skipped || 0);
+      const inserted = Number(res.inserted || 0);
+      const failed = Number(res.failed || 0);
+      const parts = [`${inserted} محصول ثبت شد`];
+      if (skipped) parts.push(`${skipped} مورد تکراری رد شد`);
+      if (failed) parts.push(`${failed} مورد خطا داشت`);
+      setMsg(parts.join(' | '), true);
+      if (typeof showToast === 'function') showToast(parts.join(' | '));
+      if (res.errors && res.errors.length) {
+        const detail = document.createElement('div');
+        detail.className = 'import-error-list';
+        detail.innerHTML = '<h4>جزئیات خطاها</h4>' + res.errors.slice(0,20).map(e => `<div class="import-error-item">ردیف ${e.rowIndex}: ${e.message}</div>`).join('');
+        preview.prepend(detail);
+      }
+    } catch(err) {
+      setMsg('ثبت گروهی با خطا مواجه شد.');
+      if (typeof showToast === 'function') showToast('ثبت گروهی با خطا مواجه شد.', 'error');
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = oldText;
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
